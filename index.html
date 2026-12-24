@@ -35,7 +35,13 @@
     .gold-button{border:1px solid #eab156;background:linear-gradient(150deg,#ffd27c,#d68d26);color:#211404}
     .outline-button{border:1px solid #9e7637;background:#100b05bb;color:var(--gold2)}
     .watch-stage{position:relative;height:340px}
-    .watch-stage:before{content:"";position:absolute;width:290px;height:290px;top:25px;left:50%;transform:translateX(-50%);border:2px solid #c4934b;border-radius:50%;box-shadow:0 0 35px #c4934b55,inset 0 0 24px #c4934b22}
+    .watch-stage{isolation:isolate}
+    .hero-lucora{position:absolute;z-index:1;left:68%;top:50%;width:145%;height:104%;object-fit:cover;object-position:86% 48%;transform:translate(calc(-50% + var(--mx,0px)),calc(-50% + var(--my,0px))) scale(1.04);border-radius:22px;filter:saturate(1.08) contrast(1.04) drop-shadow(0 18px 20px #000);animation:hero-drift 8s ease-in-out infinite alternate}
+    @keyframes hero-drift{from{object-position:84% 48%;transform:translate(calc(-50% + var(--mx,0px)),calc(-50% + var(--my,0px) - 4px)) scale(1.04)}to{object-position:88% 48%;transform:translate(calc(-50% + var(--mx,0px)),calc(-50% + var(--my,0px) + 4px)) scale(1.07)}}
+    .hero-lucora-wrap{position:absolute;inset:0;overflow:hidden;border-radius:22px}
+    .watch-stage:before{display:none}
+    .hero-watch{display:none}
+    .watch-stage:before{content:"";display:none}
     .hero-watch{position:absolute;z-index:1;left:50%;top:50%;width:255px;height:340px;transform:translate(-50%,-50%) perspective(700px) rotateY(-16deg) rotateZ(-8deg);filter:drop-shadow(0 18px 18px #000)}
     .hero-watch-image{object-fit:contain}
     .benefits{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 5vw;border-block:1px solid #302314;background:#0d0a07}
@@ -82,6 +88,8 @@
     .catalog-note{margin:0 5vw 18px;color:var(--muted);font-size:14px}
     @media(max-width:900px){nav{display:none}.search{width:min(34vw,180px)}.categories{grid-template-columns:repeat(3,1fr)}.showcase{grid-template-columns:1fr}.offer{min-height:170px}.product-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:580px){.header{flex-wrap:wrap;gap:8px;padding:8px 12px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.tools{width:100%}.search{flex:1;width:auto}.hero{grid-template-columns:1fr;min-height:560px;padding:24px 20px}.watch-stage{height:260px}.watch-stage:before{width:220px;height:220px}.hero-watch{width:205px;height:275px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit:nth-child(2){border-inline-end:0}.categories{grid-template-columns:repeat(2,1fr);padding:12px}.category{min-height:72px}.category-watch{width:36px;height:58px}.showcase{padding-inline:12px}.showcase>div{min-width:0}.catalog-note{margin-inline:12px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product-bottom{flex-wrap:wrap}.product-bottom .mini-button{padding:6px 8px;font-size:12px}.product-art{height:130px}.viewer-stage{height:55vh;min-height:260px}footer{flex-direction:column;text-align:center}}
+    @media(max-width:580px){.hero-lucora{width:130%;height:104%;object-position:63% 50%}}
+    @media(prefers-reduced-motion:reduce){.hero-lucora{animation:none}}
   </style>
 </head>
 <body>
@@ -172,7 +180,9 @@
         <a class="outline-button" href="#products">تسوق الآن ←</a>
       </div>
       <div class="watch-stage" aria-label="ساعة لوكر">
-        <svg class="hero-watch" viewBox="0 0 100 145" role="img" aria-label="ساعة لوكر ثلاثية الأبعاد"><use href="#watch-illustration"></use></svg>
+        <div class="hero-lucora-wrap">
+          <img class="hero-lucora" src="./assets/images/lucora-hero.jpg" alt="ساعة فاخرة بواجهة زرقاء وحزام ذهبى وفضى">
+        </div>
       </div>
     </section>
 
@@ -400,6 +410,21 @@
       document.getElementById("favorite-dialog").showModal();
     });
     document.querySelectorAll("dialog").forEach(dialog=>dialog.querySelector(".close").addEventListener("click",()=>dialog.close()));
+    const hero=document.querySelector(".hero");
+    const heroImage=document.querySelector(".hero-lucora");
+    if(hero&&heroImage&&!window.matchMedia("(prefers-reduced-motion:reduce)").matches){
+      hero.addEventListener("pointermove",event=>{
+        const rect=hero.getBoundingClientRect();
+        const x=(event.clientX-rect.left)/rect.width-.5;
+        const y=(event.clientY-rect.top)/rect.height-.5;
+        heroImage.style.setProperty("--mx",`${x*12}px`);
+        heroImage.style.setProperty("--my",`${y*8}px`);
+      });
+      hero.addEventListener("pointerleave",()=>{
+        heroImage.style.setProperty("--mx","0px");
+        heroImage.style.setProperty("--my","0px");
+      });
+    }
     window.watchProducts=products;
     render();
   </script>
