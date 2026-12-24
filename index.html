@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loker Watches</title>
+  <meta name="theme-color" content="#090806">
+  <style>
+    :root {
+      --bg:#080705; --surface:#110e09; --gold:#e7ad4d; --gold2:#f4c874;
+      --text:#f6f1e8; --muted:#b6ae9f; --line:#49351c;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+    button,input,select{font:inherit}
+    button,a{color:inherit}
+    button{cursor:pointer}
+    .header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;min-height:72px;padding:10px 5vw;background:#0d0b07ed;border-bottom:1px solid #302313;backdrop-filter:blur(12px)}
+    .brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;text-decoration:none;white-space:nowrap}
+    .brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;color:var(--gold);font-family:Georgia,serif;font-size:26px}
+    nav{display:flex;gap:6px;margin-inline-start:auto}
+    nav a{padding:9px 12px;border-radius:20px;text-decoration:none}
+    nav a:hover,nav a.active{color:#211404;background:linear-gradient(150deg,#ffd27c,#d68d26)}
+    .tools{display:flex;align-items:center;gap:8px}
+    .search{width:180px;height:40px;padding:0 13px;border:1px solid #3b3020;border-radius:22px;background:#0c0a07;color:var(--text)}
+    .icon-button{position:relative;width:40px;height:40px;border:0;border-radius:50%;background:transparent;font-size:20px}
+    .badge{position:absolute;top:-2px;right:-2px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:12px;background:#d62923;font-size:10px}
+    .hero{min-height:410px;display:grid;grid-template-columns:minmax(280px,.75fr) 1.25fr;align-items:center;padding:30px 7vw;overflow:hidden;background:radial-gradient(circle at 75% 40%,#3a250f 0,#171006 38%,#080705 78%)}
+    .hero-copy{position:relative;z-index:2}
+    .eyebrow{color:var(--gold2);letter-spacing:.08em}
+    h1{margin:12px 0 8px;font:800 clamp(48px,7vw,82px)/.95 Georgia,serif;color:var(--gold)}
+    .hero p{font-size:21px;color:#eae2d4}
+    .gold-button,.outline-button{display:inline-flex;align-items:center;justify-content:center;border-radius:24px;padding:10px 18px;text-decoration:none;font-weight:700}
+    .gold-button{border:1px solid #eab156;background:linear-gradient(150deg,#ffd27c,#d68d26);color:#211404}
+    .outline-button{border:1px solid #9e7637;background:#100b05bb;color:var(--gold2)}
+    .watch-stage{position:relative;height:340px}
+    .watch-stage:before{content:"";position:absolute;width:290px;height:290px;top:25px;left:50%;transform:translateX(-50%);border:2px solid #c4934b;border-radius:50%;box-shadow:0 0 35px #c4934b55,inset 0 0 24px #c4934b22}
+    .watch-face{position:absolute;left:50%;top:62px;transform:translateX(-50%);width:220px;height:220px;border:10px solid #17130d;border-radius:50%;background:radial-gradient(circle,#fff4d2 0 4px,#1a150d 5px 15px,#b27a2c 16px 20px,#17130d 21px 100%);box-shadow:0 18px 45px #000;z-index:2}
+    .watch-face:before,.watch-face:after{content:"";position:absolute;left:50%;bottom:50%;transform-origin:bottom;width:3px;border-radius:3px;background:#dcb66a}
+    .watch-face:before{height:72px;transform:translateX(-50%) rotate(34deg)}
+    .watch-face:after{height:54px;transform:translateX(-50%) rotate(-62deg)}
+    .strap{position:absolute;left:50%;transform:translateX(-50%);width:104px;height:80px;border:6px solid #3a2a16;border-radius:20px;background:linear-gradient(90deg,#17120b,#4b3618,#17120b)}
+    .strap.top{top:8px}.strap.bottom{bottom:8px}
+    .benefits{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 5vw;border-block:1px solid #302314;background:#0d0a07}
+    .benefit{text-align:center;padding:8px;border-inline-end:1px solid #302314}
+    .benefit:last-child{border-inline-end:0}
+    .benefit strong{display:block;color:var(--gold2)}
+    .benefit small{color:var(--muted)}
+    .categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:18px 5vw}
+    .category{min-height:90px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 25% 70%,#322310,#0c0905 65%)}
+    .category:hover,.category.active{border-color:var(--gold)}
+    .showcase{display:grid;grid-template-columns:260px 1fr;gap:14px;padding:0 5vw 24px}
+    .offer{min-height:240px;padding:24px;border:1px solid #9e7637;border-radius:16px;background:linear-gradient(135deg,#171008,#090704)}
+    .offer h2{font:800 30px Georgia,serif;color:var(--gold)}
+    .offer strong{display:block;margin:8px 0 18px;font-size:28px;color:var(--gold2)}
+    .section-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .section-bar h2{margin:0;color:var(--gold);font:800 24px Georgia,serif}
+    .line{height:1px;flex:1;background:#49351c}
+    .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .product{position:relative;padding:12px;border:1px solid #372915;border-radius:14px;background:radial-gradient(circle at 50% 25%,#30200e,#0b0804 70%)}
+    .product-art{height:150px;display:grid;place-items:center}
+    .mini-watch{width:118px;height:118px;filter:drop-shadow(0 14px 12px #000)}
+    .product-name{display:block;width:100%;margin:4px 0;border:0;background:transparent;text-align:start;font-weight:800}
+    .price{color:var(--gold);font-weight:800}
+    .old-price{color:#999184;font-size:12px}
+    .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+    .mini-button{border:1px solid #9e7637;border-radius:18px;padding:7px 12px;background:#171007;color:var(--gold2)}
+    footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 5vw;border-top:1px solid #49351c;color:var(--muted)}
+    footer a{color:var(--gold)}
+    dialog{width:min(480px,calc(100% - 28px));border:1px solid #9e7637;border-radius:18px;background:#130e07;color:var(--text)}
+    dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
+    .dialog-head{display:flex;align-items:center;justify-content:space-between}
+    .close{border:1px solid var(--line);border-radius:50%;width:36px;height:36px;background:transparent;font-size:22px}
+    @media(max-width:900px){nav{display:none}.search{width:min(34vw,180px)}.categories{grid-template-columns:repeat(3,1fr)}.showcase{grid-template-columns:1fr}.offer{min-height:170px}.product-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:580px){.header{flex-wrap:wrap;gap:8px;padding:8px 12px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.tools{width:100%}.search{flex:1;width:auto}.hero{grid-template-columns:1fr;min-height:560px;padding:24px 20px}.watch-stage{height:260px}.watch-stage:before{width:220px;height:220px}.watch-face{width:170px;height:170px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit:nth-child(2){border-inline-end:0}.categories{grid-template-columns:repeat(2,1fr);padding:12px}.category{min-height:72px}.showcase{padding-inline:12px}.product-grid{gap:8px}.product-art{height:130px}footer{flex-direction:column;text-align:center}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#home"><span class="brand-mark">L</span><span>Loker Watches</span></a>
+    <nav aria-label="القائمة الرئيسية">
+      <a class="active" href="#home">الرئيسية</a>
+      <a href="#categories">الأقسام</a>
+      <a href="#products">المتجر</a>
+      <a href="#contact">التواصل</a>
+    </nav>
+    <div class="tools">
+      <input class="search" id="search" type="search" placeholder="ابحث عن ساعة..." aria-label="البحث">
+      <button class="icon-button" id="favorite-button" type="button" aria-label="المفضلة">♡<span class="badge" id="favorite-count" hidden></span></button>
+      <button class="icon-button" id="cart-button" type="button" aria-label="السلة">🛒<span class="badge" id="cart-count" hidden></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">الوقت أكثر من مجرد لحظة</div>
+        <h1>Loker<br>Watches</h1>
+        <p>ساعات فاخرة بأناقة لا تنتهي.</p>
+        <a class="outline-button" href="#products">تسوق الآن ←</a>
+      </div>
+      <div class="watch-stage" aria-label="ساعة لوكر">
+        <div class="strap top"></div><div class="watch-face"></div><div class="strap bottom"></div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="benefit"><strong>خيارات الشحن</strong><small>استفسر عن التوصيل</small></div>
+      <div class="benefit"><strong>دعم الطلبات</strong><small>تأكيد طلبك</small></div>
+      <div class="benefit"><strong>خدمة العملاء</strong><small>تواصل مع المتجر</small></div>
+      <div class="benefit"><strong>معرض الساعات</strong><small>اختيارات فاخرة</small></div>
+    </section>
+
+    <section class="categories" id="categories">
+      <button class="category" data-category="رجالية">ساعات رجالية ←</button>
+      <button class="category" data-category="نسائية">ساعات نسائية ←</button>
+      <button class="category" data-category="ذكية">ساعات ذكية ←</button>
+      <button class="category" data-category="فاخرة">مجموعة فاخرة ←</button>
+      <button class="category" data-category="رياضية">ساعات رياضية ←</button>
+    </section>
+
+    <section class="showcase" id="products">
+      <aside class="offer">
+        <div class="eyebrow">مجموعة لوكر</div>
+        <h2>عرض حصري</h2>
+        <div>خصم يصل إلى</div>
+        <strong>خصم ٣٠٪</strong>
+        <button class="gold-button" id="offer-button" type="button">تسوق العرض ←</button>
+      </aside>
+      <div>
+        <div class="section-bar"><span class="line"></span><h2>الأكثر مبيعاً</h2><span class="line"></span></div>
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact"><strong>Loker Watches</strong><span>أكثر من علامة تجارية... إنها أسلوب حياة</span><a href="mailto:hello@loker-watches.com">التواصل عبر البريد</a></footer>
+
+  <dialog id="cart-dialog">
+    <div class="dialog-head"><h2>سلة التسوق</h2><button class="close" type="button" aria-label="إغلاق">×</button></div>
+    <div id="cart-content"></div>
+  </dialog>
+
+  <dialog id="favorite-dialog">
+    <div class="dialog-head"><h2>المفضلة</h2><button class="close" type="button" aria-label="إغلاق">×</button></div>
+    <div id="favorite-content"></div>
+  </dialog>
+
+  <script>
+    const products = [
+      {id:"midnight",name:"كرونوغراف ميدنايت",category:"فاخرة",price:18500,old:23000},
+      {id:"classic",name:"كلاسيك دريس",category:"فاخرة",price:14200,old:16700},
+      {id:"ocean",name:"أوشن دايفر",category:"رياضية",price:9800,old:14000},
+      {id:"skeleton",name:"سكيلتون أوتوماتيك",category:"رجالية",price:21600,old:26400},
+      {id:"crystal",name:"كريستال كوكتيل",category:"نسائية",price:7600,old:9200},
+      {id:"smart",name:"لوكر الذكية",category:"ذكية",price:5400,old:6300}
+    ];
+    const cart = new Map();
+    const favorites = new Set();
+    let category = "الكل";
+    const grid = document.getElementById("product-grid");
+    const money = value => new Intl.NumberFormat("ar-EG").format(value) + " EGP";
+    function watchSvg(p){
+      const palettes={
+        midnight:["#171717","#d0a04c","#c5d0db"],classic:["#15110d","#cfaa63","#f5ead0"],
+        ocean:["#0b1a22","#52b7c6","#dcebec"],skeleton:["#17120d","#c9a05b","#eff0e8"],
+        crystal:["#24151b","#d5a1aa","#fff3f5"],smart:["#10151a","#68b6bb","#dce4e6"]
+      };
+      const [caseColor,metal,face]=palettes[p.id];
+      const marks=Array.from({length:12},(_,i)=>{
+        const a=i*Math.PI/6-Math.PI/2,x=50+38*Math.cos(a),y=50+38*Math.sin(a);
+        return i%3===0?`<rect x="${x-1}" y="${y-5}" width="2" height="10" rx="1" fill="${metal}"/>`:
+          `<circle cx="${x}" cy="${y}" r="1.4" fill="${metal}"/>`;
+      }).join("");
+      return `<svg class="mini-watch" viewBox="0 0 100 145" role="img" aria-label="${p.name}">
+        <rect x="39" y="4" width="22" height="137" rx="7" fill="${caseColor}" stroke="${metal}" stroke-width="2"/>
+        <circle cx="50" cy="72" r="43" fill="${caseColor}" stroke="${metal}" stroke-width="6"/>
+        <circle cx="50" cy="72" r="34" fill="${face}" stroke="#0d0d0d" stroke-width="2"/>
+        ${marks}
+        <line x1="50" y1="72" x2="69" y2="58" stroke="#30271a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="50" y1="72" x2="38" y2="48" stroke="#30271a" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="50" cy="72" r="3" fill="${metal}"/>
+        ${p.id==="smart"?'<rect x="31" y="78" width="38" height="12" rx="5" fill="#151b1d" opacity=".9"/>':""}
+      </svg>`;
+    }
+    function render(){
+      const query = document.getElementById("search").value.trim();
+      const filtered = products.filter(p => (category==="الكل" || p.category===category) && (!query || p.name.includes(query)));
+      grid.innerHTML = filtered.map(p => `
+        <article class="product">
+          <div class="product-art">${watchSvg(p)}</div>
+          <button class="product-name" type="button" data-favorite="${p.id}" title="إضافة للمفضلة">${p.name}</button>
+          <div><del class="old-price">${money(p.old)}</del> <span class="price">${money(p.price)}</span></div>
+          <div class="product-bottom">
+            <button class="mini-button" type="button" data-add="${p.id}">إضافة للسلة</button>
+            <button class="mini-button" type="button" data-fav="${p.id}">${favorites.has(p.id) ? "♥" : "♡"}</button>
+          </div>
+        </article>`).join("");
+      updateCounts();
+    }
+    function updateCounts(){
+      const quantity=[...cart.values()].reduce((a,b)=>a+b,0);
+      document.getElementById("cart-count").textContent=quantity;
+      document.getElementById("cart-count").hidden=quantity===0;
+      document.getElementById("favorite-count").textContent=favorites.size;
+      document.getElementById("favorite-count").hidden=favorites.size===0;
+    }
+    document.addEventListener("click", event=>{
+      const add=event.target.closest("[data-add]");
+      const fav=event.target.closest("[data-fav]");
+      if(add){const id=add.dataset.add;cart.set(id,(cart.get(id)||0)+1);updateCounts();showCart()}
+      if(fav){const id=fav.dataset.fav;favorites.has(id)?favorites.delete(id):favorites.add(id);render()}
+    });
+    document.querySelectorAll(".category").forEach(button=>{
+      button.addEventListener("click",()=>{category=button.dataset.category;document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b===button));render();document.getElementById("products").scrollIntoView({behavior:"smooth"})})
+    });
+    document.getElementById("search").addEventListener("input",render);
+    document.getElementById("offer-button").addEventListener("click",()=>{category="الكل";render();document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"))});
+    function showCart(){
+      const content=document.getElementById("cart-content");
+      if(!cart.size){content.innerHTML="<p>السلة فارغة.</p>"}
+      else content.innerHTML=[...cart].map(([id,qty])=>{const p=products.find(x=>x.id===id);return `<p><strong>${p.name}</strong> × ${qty} — ${money(p.price*qty)}</p>`}).join("");
+      document.getElementById("cart-dialog").showModal();
+    }
+    document.getElementById("cart-button").addEventListener("click",showCart);
+    document.getElementById("favorite-button").addEventListener("click",()=>{
+      const content=document.getElementById("favorite-content");
+      const items=products.filter(p=>favorites.has(p.id));
+      content.innerHTML=items.length?items.map(p=>`<p><strong>${p.name}</strong> — ${money(p.price)}</p>`).join(""):"<p>لا توجد مفضلات بعد.</p>";
+      document.getElementById("favorite-dialog").showModal();
+    });
+    document.querySelectorAll("dialog").forEach(dialog=>dialog.querySelector(".close").addEventListener("click",()=>dialog.close()));
+    render();
+  </script>
+</body>
+</html>
