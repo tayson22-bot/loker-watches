@@ -36,19 +36,15 @@
     .outline-button{border:1px solid #9e7637;background:#100b05bb;color:var(--gold2)}
     .watch-stage{position:relative;height:340px}
     .watch-stage:before{content:"";position:absolute;width:290px;height:290px;top:25px;left:50%;transform:translateX(-50%);border:2px solid #c4934b;border-radius:50%;box-shadow:0 0 35px #c4934b55,inset 0 0 24px #c4934b22}
-    .watch-face{position:absolute;left:50%;top:62px;transform:translateX(-50%);width:220px;height:220px;border:10px solid #17130d;border-radius:50%;background:radial-gradient(circle,#fff4d2 0 4px,#1a150d 5px 15px,#b27a2c 16px 20px,#17130d 21px 100%);box-shadow:0 18px 45px #000;z-index:2}
-    .watch-face:before,.watch-face:after{content:"";position:absolute;left:50%;bottom:50%;transform-origin:bottom;width:3px;border-radius:3px;background:#dcb66a}
-    .watch-face:before{height:72px;transform:translateX(-50%) rotate(34deg)}
-    .watch-face:after{height:54px;transform:translateX(-50%) rotate(-62deg)}
-    .strap{position:absolute;left:50%;transform:translateX(-50%);width:104px;height:80px;border:6px solid #3a2a16;border-radius:20px;background:linear-gradient(90deg,#17120b,#4b3618,#17120b)}
-    .strap.top{top:8px}.strap.bottom{bottom:8px}
+    .hero-watch{position:absolute;z-index:1;left:50%;top:50%;width:255px;height:340px;transform:translate(-50%,-50%) perspective(700px) rotateY(-16deg) rotateZ(-8deg);filter:drop-shadow(0 18px 18px #000)}
     .benefits{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 5vw;border-block:1px solid #302314;background:#0d0a07}
     .benefit{text-align:center;padding:8px;border-inline-end:1px solid #302314}
     .benefit:last-child{border-inline-end:0}
     .benefit strong{display:block;color:var(--gold2)}
     .benefit small{color:var(--muted)}
     .categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:18px 5vw}
-    .category{min-height:90px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 25% 70%,#322310,#0c0905 65%)}
+    .category{display:flex;align-items:center;justify-content:space-evenly;gap:7px;min-height:90px;padding:6px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 25% 70%,#322310,#0c0905 65%)}
+    .category-watch{width:42px;height:70px;filter:drop-shadow(0 5px 5px #000)}
     .category:hover,.category.active{border-color:var(--gold)}
     .showcase{display:grid;grid-template-columns:260px 1fr;gap:14px;padding:0 5vw 24px}
     .offer{min-height:240px;padding:24px;border:1px solid #9e7637;border-radius:16px;background:linear-gradient(135deg,#171008,#090704)}
@@ -59,8 +55,9 @@
     .line{height:1px;flex:1;background:#49351c}
     .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
     .product{position:relative;padding:12px;border:1px solid #372915;border-radius:14px;background:radial-gradient(circle at 50% 25%,#30200e,#0b0804 70%)}
-    .product-art{height:150px;display:grid;place-items:center}
-    .mini-watch{width:118px;height:118px;filter:drop-shadow(0 14px 12px #000)}
+    .product-art{height:150px;display:grid;place-items:center;overflow:hidden}
+    .mini-watch{width:132px;height:145px;filter:drop-shadow(0 14px 12px #000);transform:perspective(600px) rotateY(-12deg) rotateZ(-7deg);transition:transform .25s ease}
+    .product:hover .mini-watch{transform:perspective(600px) rotateY(-6deg) rotateZ(-3deg) scale(1.05)}
     .product-name{display:block;width:100%;margin:4px 0;border:0;background:transparent;text-align:start;font-weight:800}
     .price{color:var(--gold);font-weight:800}
     .old-price{color:#999184;font-size:12px}
@@ -73,7 +70,7 @@
     .dialog-head{display:flex;align-items:center;justify-content:space-between}
     .close{border:1px solid var(--line);border-radius:50%;width:36px;height:36px;background:transparent;font-size:22px}
     @media(max-width:900px){nav{display:none}.search{width:min(34vw,180px)}.categories{grid-template-columns:repeat(3,1fr)}.showcase{grid-template-columns:1fr}.offer{min-height:170px}.product-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:580px){.header{flex-wrap:wrap;gap:8px;padding:8px 12px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.tools{width:100%}.search{flex:1;width:auto}.hero{grid-template-columns:1fr;min-height:560px;padding:24px 20px}.watch-stage{height:260px}.watch-stage:before{width:220px;height:220px}.watch-face{width:170px;height:170px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit:nth-child(2){border-inline-end:0}.categories{grid-template-columns:repeat(2,1fr);padding:12px}.category{min-height:72px}.showcase{padding-inline:12px}.product-grid{gap:8px}.product-art{height:130px}footer{flex-direction:column;text-align:center}}
+    @media(max-width:580px){.header{flex-wrap:wrap;gap:8px;padding:8px 12px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.tools{width:100%}.search{flex:1;width:auto}.hero{grid-template-columns:1fr;min-height:560px;padding:24px 20px}.watch-stage{height:260px}.watch-stage:before{width:220px;height:220px}.hero-watch{width:205px;height:275px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit:nth-child(2){border-inline-end:0}.categories{grid-template-columns:repeat(2,1fr);padding:12px}.category{min-height:72px}.category-watch{width:36px;height:58px}.showcase{padding-inline:12px}.product-grid{gap:8px}.product-art{height:130px}footer{flex-direction:column;text-align:center}}
   </style>
 </head>
 <body>
@@ -81,34 +78,63 @@
     <symbol id="watch-illustration" viewBox="0 0 100 145">
       <defs>
         <linearGradient id="fallback-strap" x1="0" x2="1">
-          <stop stop-color="#17120b"/>
-          <stop offset=".5" stop-color="#805c28"/>
+          <stop stop-color="#17120b"/><stop offset=".22" stop-color="#c79a4e"/>
+          <stop offset=".45" stop-color="#342410"/><stop offset=".7" stop-color="#e5c17a"/>
           <stop offset="1" stop-color="#17120b"/>
         </linearGradient>
-        <radialGradient id="fallback-face">
-          <stop stop-color="#51401f"/>
-          <stop offset=".72" stop-color="#1a160f"/>
-          <stop offset="1" stop-color="#080705"/>
+        <linearGradient id="fallback-case" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fff0b0"/><stop offset=".16" stop-color="#8d6327"/>
+          <stop offset=".35" stop-color="#f3d184"/><stop offset=".62" stop-color="#563b19"/>
+          <stop offset=".82" stop-color="#d5a64f"/><stop offset="1" stop-color="#3d2910"/>
+        </linearGradient>
+        <radialGradient id="fallback-face" cx=".38" cy=".28">
+          <stop stop-color="#3b3528"/><stop offset=".5" stop-color="#11100d"/>
+          <stop offset="1" stop-color="#030303"/>
         </radialGradient>
+        <linearGradient id="fallback-glass" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fff" stop-opacity=".42"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".72" stop-color="#d9ecff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/>
+        </linearGradient>
+        <filter id="fallback-shadow" x="-.4" y="-.3" width="1.8" height="1.8">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="2.5"/><feOffset dx="1" dy="3"/>
+          <feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer><feMerge>
+            <feMergeNode/><feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
       </defs>
-      <rect x="37" y="4" width="26" height="137" rx="8" fill="url(#fallback-strap)" stroke="#bd914a" stroke-width="2"/>
-      <rect x="43" y="12" width="14" height="16" rx="4" fill="#15110c" stroke="#b88942"/>
-      <rect x="43" y="117" width="14" height="16" rx="4" fill="#15110c" stroke="#b88942"/>
-      <circle cx="50" cy="72" r="43" fill="#17130d" stroke="#d0a04c" stroke-width="5"/>
-      <circle cx="50" cy="72" r="35" fill="url(#fallback-face)" stroke="#9a7135" stroke-width="1.5"/>
-      <g fill="#e8c579">
-        <rect x="49" y="39" width="2" height="7" rx="1"/>
-        <rect x="49" y="98" width="2" height="7" rx="1"/>
-        <rect x="17" y="71" width="7" height="2" rx="1"/>
-        <rect x="76" y="71" width="7" height="2" rx="1"/>
-        <circle cx="27" cy="49" r="1.5"/><circle cx="73" cy="49" r="1.5"/>
-        <circle cx="27" cy="95" r="1.5"/><circle cx="73" cy="95" r="1.5"/>
-        <circle cx="35" cy="41" r="1.5"/><circle cx="65" cy="41" r="1.5"/>
-        <circle cx="35" cy="103" r="1.5"/><circle cx="65" cy="103" r="1.5"/>
+      <ellipse cx="51" cy="75" rx="38" ry="57" fill="#000" opacity=".45"/>
+      <path d="M36 5 64 5 69 46 60 52 40 52 31 46Z" fill="url(#fallback-strap)" stroke="#f2d48f" stroke-opacity=".55"/>
+      <path d="M40 9 60 9 63 42 57 45 43 45 37 42Z" fill="#10100f" opacity=".7"/>
+      <g stroke="#d5ae63" stroke-opacity=".7" fill="none">
+        <path d="M40 15h20M39 23h22M40 31h20M41 39h18"/>
+        <path d="M39 105h22M38 114h24M37 123h26M36 132h28"/>
       </g>
-      <path d="M50 72 68 57M50 72 39 48" fill="none" stroke="#f4d68e" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="50" cy="72" r="3" fill="#d0a04c"/>
-      <rect x="90" y="66" width="7" height="12" rx="2" fill="#bd914a"/>
+      <path d="M39 98 61 98 69 142 50 146 31 142Z" fill="url(#fallback-strap)" stroke="#f2d48f" stroke-opacity=".55"/>
+      <path d="M42 105 58 105 62 137 50 140 38 137Z" fill="#17120b" opacity=".8"/>
+      <circle cx="50" cy="72" r="42" fill="#080807" stroke="url(#fallback-case)" stroke-width="8" filter="url(#fallback-shadow)"/>
+      <circle cx="50" cy="72" r="35" fill="url(#fallback-face)" stroke="#f0ce81" stroke-width="1.5"/>
+      <circle cx="50" cy="72" r="31.5" fill="none" stroke="#d0a04c" stroke-opacity=".45" stroke-width=".7"/>
+      <g fill="#f0d08a">
+        <rect x="48.8" y="39" width="2.4" height="6" rx="1"/>
+        <rect x="48.8" y="99" width="2.4" height="6" rx="1"/>
+        <rect x="17" y="70.8" width="6" height="2.4" rx="1"/>
+        <rect x="77" y="70.8" width="6" height="2.4" rx="1"/>
+        <circle cx="27.4" cy="49.4" r="1.4"/><circle cx="72.6" cy="49.4" r="1.4"/>
+        <circle cx="27.4" cy="94.6" r="1.4"/><circle cx="72.6" cy="94.6" r="1.4"/>
+        <circle cx="35" cy="41.7" r="1.3"/><circle cx="65" cy="41.7" r="1.3"/>
+        <circle cx="35" cy="102.3" r="1.3"/><circle cx="65" cy="102.3" r="1.3"/>
+      </g>
+      <g fill="none" stroke="#c99e51" stroke-width=".9" opacity=".82">
+        <circle cx="37" cy="83" r="5.5"/><circle cx="63" cy="83" r="5.5"/>
+        <path d="M37 78v10M32 83h10M63 78v10M58 83h10"/>
+      </g>
+      <path d="M50 72 67 54M50 72 39 50" fill="none" stroke="#fff0bf" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M50 72 59 95" fill="none" stroke="#d74c36" stroke-width=".9" stroke-linecap="round"/>
+      <circle cx="50" cy="72" r="3" fill="url(#fallback-case)" stroke="#fff0bf" stroke-width=".8"/>
+      <path d="M24 52Q31 39 48 37Q39 48 30 67Z" fill="url(#fallback-glass)" opacity=".6"/>
+      <rect x="90" y="67" width="8" height="11" rx="3" fill="url(#fallback-case)" stroke="#f2d48f"/>
+      <rect x="86" y="54" width="7" height="9" rx="2" fill="url(#fallback-case)" stroke="#d7b76d"/>
+      <rect x="86" y="82" width="7" height="9" rx="2" fill="url(#fallback-case)" stroke="#d7b76d"/>
     </symbol>
   </svg>
   <header class="header">
@@ -135,7 +161,7 @@
         <a class="outline-button" href="#products">تسوق الآن ←</a>
       </div>
       <div class="watch-stage" aria-label="ساعة لوكر">
-        <div class="strap top"></div><div class="watch-face"></div><div class="strap bottom"></div>
+        <svg class="hero-watch" viewBox="0 0 100 145" role="img" aria-label="ساعة لوكر ثلاثية الأبعاد"><use href="#watch-illustration"></use></svg>
       </div>
     </section>
 
@@ -147,11 +173,11 @@
     </section>
 
     <section class="categories" id="categories">
-      <button class="category" data-category="رجالية">ساعات رجالية ←</button>
-      <button class="category" data-category="نسائية">ساعات نسائية ←</button>
-      <button class="category" data-category="ذكية">ساعات ذكية ←</button>
-      <button class="category" data-category="فاخرة">مجموعة فاخرة ←</button>
-      <button class="category" data-category="رياضية">ساعات رياضية ←</button>
+      <button class="category" data-category="رجالية"><svg class="category-watch" viewBox="0 0 100 145" aria-hidden="true"><use href="#watch-illustration"></use></svg>ساعات رجالية ←</button>
+      <button class="category" data-category="نسائية"><svg class="category-watch" viewBox="0 0 100 145" aria-hidden="true"><use href="#watch-illustration"></use></svg>ساعات نسائية ←</button>
+      <button class="category" data-category="ذكية"><svg class="category-watch" viewBox="0 0 100 145" aria-hidden="true"><use href="#watch-illustration"></use></svg>ساعات ذكية ←</button>
+      <button class="category" data-category="فاخرة"><svg class="category-watch" viewBox="0 0 100 145" aria-hidden="true"><use href="#watch-illustration"></use></svg>مجموعة فاخرة ←</button>
+      <button class="category" data-category="رياضية"><svg class="category-watch" viewBox="0 0 100 145" aria-hidden="true"><use href="#watch-illustration"></use></svg>ساعات رياضية ←</button>
     </section>
 
     <section class="showcase" id="products">
@@ -234,25 +260,63 @@
     const money = value => new Intl.NumberFormat("ar-EG").format(value) + " EGP";
     function watchSvg(p){
       const palettes={
-        midnight:["#171717","#d0a04c","#c5d0db"],classic:["#15110d","#cfaa63","#f5ead0"],
-        ocean:["#0b1a22","#52b7c6","#dcebec"],skeleton:["#17120d","#c9a05b","#eff0e8"],
-        crystal:["#24151b","#d5a1aa","#fff3f5"],smart:["#10151a","#68b6bb","#dce4e6"]
+        midnight:["#08090a","#d8aa53","#17191a","#e5edf0"],
+        classic:["#17100a","#dfbd80","#30200e","#f4e9ce"],
+        ocean:["#08141c","#65b6c5","#101d24","#d6edf0"],
+        skeleton:["#0d0d0d","#c9a05b","#24201a","#e9e3d5"],
+        crystal:["#21131a","#d9a8ae","#33202a","#fff0ee"],
+        smart:["#081216","#63c0c4","#152124","#d5e9e8"]
       };
-      const [caseColor,metal,face]=palettes[p.id];
-      const marks=Array.from({length:12},(_,i)=>{
-        const a=i*Math.PI/6-Math.PI/2,x=50+38*Math.cos(a),y=50+38*Math.sin(a);
-        return i%3===0?`<rect x="${x-1}" y="${y-5}" width="2" height="10" rx="1" fill="${metal}"/>`:
-          `<circle cx="${x}" cy="${y}" r="1.4" fill="${metal}"/>`;
+      const [caseColor,metal,strapColor,face]=palettes[p.id];
+      const prefix="watch-"+p.id;
+      const ticks=Array.from({length:60},(_,i)=>{
+        const a=i*Math.PI/30-Math.PI/2;
+        const major=i%5===0;
+        const inner=major?27:29.5,outer=major?32:31;
+        const x1=50+inner*Math.cos(a),y1=72+inner*Math.sin(a);
+        const x2=50+outer*Math.cos(a),y2=72+outer*Math.sin(a);
+        return `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${metal}" stroke-width="${major?1.1:.45}" stroke-linecap="round" opacity="${major?.95:.6}"/>`;
       }).join("");
+      const markers=Array.from({length:12},(_,i)=>{
+        const a=i*Math.PI/6-Math.PI/2;
+        const x=50+24*Math.cos(a),y=72+24*Math.sin(a);
+        return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${i%3===0?1.25:.8}" fill="${metal}"/>`;
+      }).join("");
+      const subdials=p.id==="smart"
+        ? `<rect x="37" y="67" width="26" height="14" rx="4" fill="#080e10" stroke="${metal}" stroke-width=".8"/><text x="50" y="77" text-anchor="middle" fill="${face}" font-size="7" font-family="Arial">10:09</text>`
+        : `<g fill="none" stroke="${metal}" stroke-width=".65" opacity=".85"><circle cx="39" cy="82" r="4.2"/><circle cx="61" cy="82" r="4.2"/><circle cx="50" cy="91" r="3.4"/><path d="M39 78v8M35 82h8M61 78v8M57 82h8"/></g>`;
       return `<svg class="mini-watch" viewBox="0 0 100 145" role="img" aria-label="${p.name}">
-        <rect x="39" y="4" width="22" height="137" rx="7" fill="${caseColor}" stroke="${metal}" stroke-width="2"/>
-        <circle cx="50" cy="72" r="43" fill="${caseColor}" stroke="${metal}" stroke-width="6"/>
-        <circle cx="50" cy="72" r="34" fill="${face}" stroke="#0d0d0d" stroke-width="2"/>
-        ${marks}
-        <line x1="50" y1="72" x2="69" y2="58" stroke="#30271a" stroke-width="3" stroke-linecap="round"/>
-        <line x1="50" y1="72" x2="38" y2="48" stroke="#30271a" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="50" cy="72" r="3" fill="${metal}"/>
-        ${p.id==="smart"?'<rect x="31" y="78" width="38" height="12" rx="5" fill="#151b1d" opacity=".9"/>':""}
+        <defs>
+          <linearGradient id="${prefix}-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bb"/><stop offset=".14" stop-color="${metal}"/><stop offset=".3" stop-color="#6f4b1e"/><stop offset=".48" stop-color="#f8d995"/><stop offset=".7" stop-color="${metal}"/><stop offset="1" stop-color="#392711"/></linearGradient>
+          <linearGradient id="${prefix}-strap" x1="0" x2="1"><stop stop-color="#090a0b"/><stop offset=".22" stop-color="${strapColor}"/><stop offset=".48" stop-color="#111"/><stop offset=".78" stop-color="${strapColor}"/><stop offset="1" stop-color="#080809"/></linearGradient>
+          <radialGradient id="${prefix}-face" cx=".32" cy=".2"><stop stop-color="${face}" stop-opacity=".58"/><stop offset=".43" stop-color="${strapColor}"/><stop offset="1" stop-color="#030405"/></radialGradient>
+          <linearGradient id="${prefix}-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#b9d9ea" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".26"/></linearGradient>
+          <filter id="${prefix}-shadow" x="-.4" y="-.3" width="1.8" height="1.8"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dx="1" dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse cx="50" cy="76" rx="37" ry="60" fill="#000" opacity=".48"/>
+        <path d="M36 4Q50 0 64 4L69 44 61 51 39 51 31 44Z" fill="url(#${prefix}-strap)" stroke="${metal}" stroke-opacity=".7" stroke-width="1"/>
+        <path d="M40 9H60M39 17H61M38 25H62M38 33H62M39 41H61" stroke="${metal}" stroke-opacity=".65" stroke-width=".8"/>
+        <path d="M38 99 62 99 69 141Q50 147 31 141Z" fill="url(#${prefix}-strap)" stroke="${metal}" stroke-opacity=".7" stroke-width="1"/>
+        <path d="M37 107H63M36 116H64M34 125H66M33 134H67" stroke="${metal}" stroke-opacity=".62" stroke-width=".8"/>
+        <rect x="43" y="11" width="14" height="29" rx="5" fill="${strapColor}" opacity=".64" stroke="${metal}" stroke-width=".6"/>
+        <rect x="43" y="108" width="14" height="25" rx="5" fill="${strapColor}" opacity=".64" stroke="${metal}" stroke-width=".6"/>
+        <circle cx="50" cy="72" r="42" fill="#050505" stroke="url(#${prefix}-metal)" stroke-width="7" filter="url(#${prefix}-shadow)"/>
+        <circle cx="50" cy="72" r="36" fill="url(#${prefix}-face)" stroke="${metal}" stroke-width="1.2"/>
+        <circle cx="50" cy="72" r="32.8" fill="none" stroke="${metal}" stroke-opacity=".5" stroke-width=".55"/>
+        <g>${ticks}${markers}</g>
+        <g fill="${metal}" font-family="Georgia,serif" font-size="4.5" text-anchor="middle"><text x="50" y="52">LOKER</text></g>
+        ${subdials}
+        <path d="M50 72 66 55" stroke="#080808" stroke-width="3" stroke-linecap="round" transform="translate(1 1)"/>
+        <path d="M50 72 66 55" stroke="${face}" stroke-width="2" stroke-linecap="round"/>
+        <path d="M50 72 39 52" stroke="#080808" stroke-width="2.8" stroke-linecap="round" transform="translate(1 1)"/>
+        <path d="M50 72 39 52" stroke="#fff0c4" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M50 72 58 93" stroke="#df4434" stroke-width=".7" stroke-linecap="round"/>
+        <circle cx="50" cy="72" r="3.2" fill="url(#${prefix}-metal)" stroke="#fff0c4" stroke-width=".65"/>
+        <path d="M23 53Q31 38 48 36Q39 44 33 61Z" fill="url(#${prefix}-glass)" opacity=".62"/>
+        <path d="M22 66A29 29 0 0 1 45 43" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width=".8"/>
+        <rect x="89" y="66" width="9" height="12" rx="3" fill="url(#${prefix}-metal)" stroke="#fff0c4" stroke-width=".6"/>
+        <rect x="85" y="53" width="7" height="9" rx="2.5" fill="url(#${prefix}-metal)" stroke="${metal}" stroke-width=".6"/>
+        <rect x="85" y="82" width="7" height="9" rx="2.5" fill="url(#${prefix}-metal)" stroke="${metal}" stroke-width=".6"/>
       </svg>`;
     }
     function render(){
