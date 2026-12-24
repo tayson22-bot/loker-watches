@@ -37,6 +37,7 @@
     .watch-stage{position:relative;height:340px}
     .watch-stage:before{content:"";position:absolute;width:290px;height:290px;top:25px;left:50%;transform:translateX(-50%);border:2px solid #c4934b;border-radius:50%;box-shadow:0 0 35px #c4934b55,inset 0 0 24px #c4934b22}
     .hero-watch{position:absolute;z-index:1;left:50%;top:50%;width:255px;height:340px;transform:translate(-50%,-50%) perspective(700px) rotateY(-16deg) rotateZ(-8deg);filter:drop-shadow(0 18px 18px #000)}
+    .hero-watch-image{object-fit:contain}
     .benefits{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 5vw;border-block:1px solid #302314;background:#0d0a07}
     .benefit{text-align:center;padding:8px;border-inline-end:1px solid #302314}
     .benefit:last-child{border-inline-end:0}
@@ -55,7 +56,8 @@
     .line{height:1px;flex:1;background:#49351c}
     .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
     .product{position:relative;padding:12px;border:1px solid #372915;border-radius:14px;background:radial-gradient(circle at 50% 25%,#30200e,#0b0804 70%)}
-    .product-art{height:150px;display:grid;place-items:center;overflow:hidden}
+    .product-art{height:170px;display:grid;place-items:center;overflow:hidden}
+    .product-art img{width:100%;height:100%;object-fit:contain}
     .mini-watch{width:132px;height:145px;filter:drop-shadow(0 14px 12px #000);transform:perspective(600px) rotateY(-12deg) rotateZ(-7deg);transition:transform .25s ease}
     .product:hover .mini-watch{transform:perspective(600px) rotateY(-6deg) rotateZ(-3deg) scale(1.05)}
     .product-name{display:block;width:100%;margin:4px 0;border:0;background:transparent;text-align:start;font-weight:800}
@@ -69,8 +71,17 @@
     dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
     .dialog-head{display:flex;align-items:center;justify-content:space-between}
     .close{border:1px solid var(--line);border-radius:50%;width:36px;height:36px;background:transparent;font-size:22px}
+    #watch-dialog{width:min(860px,calc(100% - 24px));max-width:none;padding:18px}
+    .viewer-title{margin:0;color:var(--gold2)}
+    .viewer-stage{height:min(62vh,560px);min-height:300px;margin:12px 0;overflow:hidden;border:1px solid #49351c;border-radius:14px;background:radial-gradient(ellipse at 50% 45%,#382613,#0c0906 72%);touch-action:none}
+    .viewer-stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+    .viewer-stage canvas:active{cursor:grabbing}
+    .viewer-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+    .viewer-controls button{min-width:42px;border:1px solid #9e7637;border-radius:18px;padding:7px 12px;background:#171007;color:var(--gold2)}
+    .viewer-help{margin:10px 0 0;color:var(--muted);text-align:center;font-size:13px}
+    .catalog-note{margin:0 5vw 18px;color:var(--muted);font-size:14px}
     @media(max-width:900px){nav{display:none}.search{width:min(34vw,180px)}.categories{grid-template-columns:repeat(3,1fr)}.showcase{grid-template-columns:1fr}.offer{min-height:170px}.product-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:580px){.header{flex-wrap:wrap;gap:8px;padding:8px 12px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.tools{width:100%}.search{flex:1;width:auto}.hero{grid-template-columns:1fr;min-height:560px;padding:24px 20px}.watch-stage{height:260px}.watch-stage:before{width:220px;height:220px}.hero-watch{width:205px;height:275px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit:nth-child(2){border-inline-end:0}.categories{grid-template-columns:repeat(2,1fr);padding:12px}.category{min-height:72px}.category-watch{width:36px;height:58px}.showcase{padding-inline:12px}.product-grid{gap:8px}.product-art{height:130px}footer{flex-direction:column;text-align:center}}
+    @media(max-width:580px){.header{flex-wrap:wrap;gap:8px;padding:8px 12px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.tools{width:100%}.search{flex:1;width:auto}.hero{grid-template-columns:1fr;min-height:560px;padding:24px 20px}.watch-stage{height:260px}.watch-stage:before{width:220px;height:220px}.hero-watch{width:205px;height:275px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit:nth-child(2){border-inline-end:0}.categories{grid-template-columns:repeat(2,1fr);padding:12px}.category{min-height:72px}.category-watch{width:36px;height:58px}.showcase{padding-inline:12px}.showcase>div{min-width:0}.catalog-note{margin-inline:12px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product-bottom{flex-wrap:wrap}.product-bottom .mini-button{padding:6px 8px;font-size:12px}.product-art{height:130px}.viewer-stage{height:55vh;min-height:260px}footer{flex-direction:column;text-align:center}}
   </style>
 </head>
 <body>
@@ -232,7 +243,8 @@
     </section>
   </main>
 
-  <footer id="contact"><strong>Loker Watches</strong><span>أكثر من علامة تجارية... إنها أسلوب حياة</span><a href="mailto:hello@loker-watches.com">التواصل عبر البريد</a></footer>
+  <p class="catalog-note">المعروض ٢٠ نسخة بألوان وتشطيبات مختلفة من نموذج ساعة ثلاثي الأبعاد واحد. افتح أي ساعة واسحبها للتدوير أو استخدم التكبير.</p>
+  <footer id="contact"><strong>Loker Watches</strong><span>أكثر من علامة تجارية... إنها أسلوب حياة</span><a href="mailto:hello@loker-watches.com">التواصل عبر البريد</a><small>نموذج الساعة بإذن CC BY 4.0 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">تفاصيل الترخيص</a></small></footer>
 
   <dialog id="cart-dialog">
     <div class="dialog-head"><h2>سلة التسوق</h2><button class="close" type="button" aria-label="إغلاق">×</button></div>
@@ -244,14 +256,40 @@
     <div id="favorite-content"></div>
   </dialog>
 
+  <dialog id="watch-dialog" aria-labelledby="viewer-name">
+    <div class="dialog-head"><h2 class="viewer-title" id="viewer-name">معاينة الساعة ثلاثية الأبعاد</h2><button class="close" type="button" aria-label="إغلاق">×</button></div>
+    <div class="viewer-stage" id="viewer-stage" aria-label="اسحب لتدوير الساعة، واستخدم عجلة الفأرة للتكبير"></div>
+    <div class="viewer-controls">
+      <button id="zoom-in" type="button" aria-label="تكبير">＋</button>
+      <button id="zoom-out" type="button" aria-label="تصغير">−</button>
+      <button id="reset-view" type="button">إعادة العرض</button>
+      <button id="spin-toggle" type="button" aria-pressed="true">إيقاف الدوران</button>
+    </div>
+    <p class="viewer-help">اسحب الساعة للتدوير، واستخدم عجلة الفأرة أو الأزرار للتكبير والتصغير.</p>
+  </dialog>
+
   <script>
     const products = [
-      {id:"midnight",name:"كرونوغراف ميدنايت",category:"فاخرة",price:18500,old:23000},
-      {id:"classic",name:"كلاسيك دريس",category:"فاخرة",price:14200,old:16700},
-      {id:"ocean",name:"أوشن دايفر",category:"رياضية",price:9800,old:14000},
-      {id:"skeleton",name:"سكيلتون أوتوماتيك",category:"رجالية",price:21600,old:26400},
-      {id:"crystal",name:"كريستال كوكتيل",category:"نسائية",price:7600,old:9200},
-      {id:"smart",name:"لوكر الذكية",category:"ذكية",price:5400,old:6300}
+      {id:"midnight",name:"كرونوغراف ميدنايت",category:"فاخرة",price:18500,old:23000,colors:{case:"#d8aa53",metal:"#d8aa53",strap:"#17191a",dial:"#121518",hands:"#e5edf0"}},
+      {id:"classic",name:"كلاسيك دريس",category:"فاخرة",price:14200,old:16700,colors:{case:"#dfbd80",metal:"#dfbd80",strap:"#30200e",dial:"#242019",hands:"#f4e9ce"}},
+      {id:"ocean",name:"أوشن دايفر",category:"رياضية",price:9800,old:14000,colors:{case:"#65b6c5",metal:"#65b6c5",strap:"#101d24",dial:"#08141c",hands:"#d6edf0"}},
+      {id:"skeleton",name:"سكيلتون أوتوماتيك",category:"رجالية",price:21600,old:26400,colors:{case:"#c9a05b",metal:"#c9a05b",strap:"#24201a",dial:"#131313",hands:"#e9e3d5"}},
+      {id:"crystal",name:"كريستال كوكتيل",category:"نسائية",price:7600,old:9200,colors:{case:"#d9a8ae",metal:"#d9a8ae",strap:"#33202a",dial:"#21131a",hands:"#fff0ee"}},
+      {id:"smart",name:"لوكر الذكية",category:"ذكية",price:5400,old:6300,colors:{case:"#63c0c4",metal:"#63c0c4",strap:"#152124",dial:"#081216",hands:"#d5e9e8"}},
+      {id:"royal-black",name:"رويال بلاك",category:"رجالية",price:17800,old:21400,colors:{case:"#d7b66c",metal:"#d7b66c",strap:"#101010",dial:"#070707",hands:"#f5dc9b"}},
+      {id:"silver-blue",name:"سيلفر بلو",category:"رجالية",price:13200,old:15900,colors:{case:"#c5ccd2",metal:"#c5ccd2",strap:"#142536",dial:"#0c2035",hands:"#edf4fa"}},
+      {id:"bronze-heritage",name:"برونز هيريتج",category:"فاخرة",price:19400,old:22900,colors:{case:"#bd7845",metal:"#bd7845",strap:"#342116",dial:"#25170f",hands:"#f4d4aa"}},
+      {id:"forest-chronograph",name:"فورست كرونو",category:"رياضية",price:15800,old:18900,colors:{case:"#a7ad87",metal:"#a7ad87",strap:"#263122",dial:"#172016",hands:"#edf1d2"}},
+      {id:"white-ceramic",name:"وايت سيراميك",category:"نسائية",price:11900,old:14300,colors:{case:"#e5e0d4",metal:"#e5e0d4",strap:"#ddd8cc",dial:"#c9c5ba",hands:"#ffffff"}},
+      {id:"redline",name:"ريدلاين سبورت",category:"رياضية",price:10900,old:13100,colors:{case:"#d24b39",metal:"#d24b39",strap:"#27201f",dial:"#151110",hands:"#ffe5dc"}},
+      {id:"navy-steel",name:"نافي ستيل",category:"رجالية",price:14600,old:17500,colors:{case:"#8a9fb2",metal:"#8a9fb2",strap:"#14202d",dial:"#111e2c",hands:"#e0edf8"}},
+      {id:"champagne",name:"شامبين جولد",category:"فاخرة",price:22500,old:26900,colors:{case:"#e2c68b",metal:"#e2c68b",strap:"#6d5230",dial:"#342919",hands:"#fff1c8"}},
+      {id:"graphite",name:"جرافيت إيدج",category:"رجالية",price:16700,old:20100,colors:{case:"#737a80",metal:"#aeb4b8",strap:"#25292d",dial:"#13171a",hands:"#dde1e2"}},
+      {id:"teal-diver",name:"تيل دايفر",category:"رياضية",price:12400,old:14900,colors:{case:"#3b9a91",metal:"#60b9ad",strap:"#15302d",dial:"#0b2220",hands:"#dcf6ed"}},
+      {id:"rose-night",name:"روز نايت",category:"نسائية",price:13700,old:16400,colors:{case:"#c9878b",metal:"#d7a0a0",strap:"#332025",dial:"#1d1116",hands:"#ffe5e6"}},
+      {id:"sandstone",name:"ساندستون",category:"رجالية",price:11500,old:13800,colors:{case:"#c6a879",metal:"#c6a879",strap:"#493c2b",dial:"#282319",hands:"#f5e8c8"}},
+      {id:"ice-silver",name:"آيس سيلفر",category:"نسائية",price:12800,old:15400,colors:{case:"#c6d4dc",metal:"#d8e5ea",strap:"#5c6b75",dial:"#293943",hands:"#f5fbff"}},
+      {id:"copper-field",name:"كوبر فيلد",category:"رياضية",price:14900,old:17900,colors:{case:"#b76f4b",metal:"#c1845f",strap:"#26211e",dial:"#191513",hands:"#ffe2c7"}}
     ];
     const cart = new Map();
     const favorites = new Set();
@@ -259,15 +297,7 @@
     const grid = document.getElementById("product-grid");
     const money = value => new Intl.NumberFormat("ar-EG").format(value) + " EGP";
     function watchSvg(p){
-      const palettes={
-        midnight:["#08090a","#d8aa53","#17191a","#e5edf0"],
-        classic:["#17100a","#dfbd80","#30200e","#f4e9ce"],
-        ocean:["#08141c","#65b6c5","#101d24","#d6edf0"],
-        skeleton:["#0d0d0d","#c9a05b","#24201a","#e9e3d5"],
-        crystal:["#21131a","#d9a8ae","#33202a","#fff0ee"],
-        smart:["#081216","#63c0c4","#152124","#d5e9e8"]
-      };
-      const [caseColor,metal,strapColor,face]=palettes[p.id];
+      const {metal,strap:strapColor,dial:face}=p.colors;
       const prefix="watch-"+p.id;
       const ticks=Array.from({length:60},(_,i)=>{
         const a=i*Math.PI/30-Math.PI/2;
@@ -324,15 +354,17 @@
       const filtered = products.filter(p => (category==="الكل" || p.category===category) && (!query || p.name.includes(query)));
       grid.innerHTML = filtered.map(p => `
         <article class="product">
-          <div class="product-art">${watchSvg(p)}</div>
-          <button class="product-name" type="button" data-favorite="${p.id}" title="إضافة للمفضلة">${p.name}</button>
+          <div class="product-art" data-product-art="${p.id}">${watchSvg(p)}</div>
+          <button class="product-name" type="button" data-view="${p.id}" title="عرض الساعة ثلاثية الأبعاد">${p.name}</button>
           <div><del class="old-price">${money(p.old)}</del> <span class="price">${money(p.price)}</span></div>
           <div class="product-bottom">
             <button class="mini-button" type="button" data-add="${p.id}">إضافة للسلة</button>
+            <button class="mini-button" type="button" data-view="${p.id}">مشاهدة 3D</button>
             <button class="mini-button" type="button" data-fav="${p.id}">${favorites.has(p.id) ? "♥" : "♡"}</button>
           </div>
         </article>`).join("");
       updateCounts();
+      window.refreshWatchThumbnails?.();
     }
     function updateCounts(){
       const quantity=[...cart.values()].reduce((a,b)=>a+b,0);
@@ -344,8 +376,10 @@
     document.addEventListener("click", event=>{
       const add=event.target.closest("[data-add]");
       const fav=event.target.closest("[data-fav]");
+      const view=event.target.closest("[data-view]");
       if(add){const id=add.dataset.add;cart.set(id,(cart.get(id)||0)+1);updateCounts();showCart()}
       if(fav){const id=fav.dataset.fav;favorites.has(id)?favorites.delete(id):favorites.add(id);render()}
+      if(view)window.openWatchViewer?.(view.dataset.view);
     });
     document.querySelectorAll(".category").forEach(button=>{
       button.addEventListener("click",()=>{category=button.dataset.category;document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b===button));render();document.getElementById("products").scrollIntoView({behavior:"smooth"})})
@@ -366,7 +400,12 @@
       document.getElementById("favorite-dialog").showModal();
     });
     document.querySelectorAll("dialog").forEach(dialog=>dialog.querySelector(".close").addEventListener("click",()=>dialog.close()));
+    window.watchProducts=products;
     render();
   </script>
+  <script type="importmap">
+    {"imports":{"three":"./assets/vendor/three.module.js"}}
+  </script>
+  <script type="module" src="./assets/js/watch-viewer.js"></script>
 </body>
 </html>
