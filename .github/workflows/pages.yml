@@ -19,10 +19,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Prepare current storefront only
+        run: |
+          mkdir -p publish/assets
+          cp index.html publish/
+          cp assets/crown.svg assets/lucora-hero-reference.jpg assets/live-engine.js assets/three-LICENSE.txt assets/translations.js assets/currency-rates.js assets/international.js publish/assets/
+          mkdir -p publish/assets/models
+          cp assets/models/*.glb publish/assets/models/
+          cp -R assets/thumbnails assets/tiles publish/assets/
+
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: .
+          publish_dir: ./publish
           force_orphan: true
