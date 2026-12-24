@@ -1994,6 +1994,7 @@ body { background: #080705; }
   .hero-photo img { object-position: center center; }
 }
 
+ .model-loading{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--gold-light);font-size:14px}
 </style>
   <script type="application/json" id="store-config">{"name":"Lucora Watches","currency":"EGP","phone":"","whatsapp":"","email":"","commerce":{"base":"EGP","rates":{},"ordersEnabled":true,"support":"","shippingEnabled":false,"shipping":[],"walletNumber":"","walletEnabled":false},"whatsappGroup":"","website":""}</script>
   <script type="application/json" id="catalog-config">{"revision":"lucora-client-3d-1","products":[{"id":"khronos-chronograph","name":"Midnight Chronograph","category":"Luxury","price":18500,"oldPrice":23000},{"id":"dress-watch","name":"Classic Dress","category":"Luxury","price":14200,"oldPrice":16700},{"id":"dive-watch","name":"Ocean Diver","category":"Sport","price":9800,"oldPrice":14000},{"id":"chronograph-watch","name":"Classic Chronograph","category":"Sport","price":11900,"oldPrice":14500},{"id":"art-deco-watch","name":"Art Deco","category":"Women","price":8700,"oldPrice":10200},{"id":"pilot-watch","name":"Pilot Edition","category":"Men","price":10500,"oldPrice":12300},{"id":"field-watch","name":"Field Edition","category":"Sport","price":7900,"oldPrice":9400},{"id":"digital-watch","name":"Digital Edition","category":"Smart","price":4100,"oldPrice":4900},{"id":"fitness-band","name":"Fitness Band","category":"Smart","price":2600,"oldPrice":3100},{"id":"pocket-watch","name":"Heritage Pocket","category":"Luxury","price":8300,"oldPrice":9900}],"models":{},"modelNames":{},"mediaTypes":{"khronos-chronograph":"model/gltf-binary","dress-watch":"model/gltf-binary","dive-watch":"model/gltf-binary","skeleton-watch":"model/gltf-binary","cocktail-watch":"model/gltf-binary","smartwatch":"model/gltf-binary","chronograph-watch":"model/gltf-binary","art-deco-watch":"model/gltf-binary","pilot-watch":"model/gltf-binary","field-watch":"model/gltf-binary","digital-watch":"model/gltf-binary","fitness-band":"model/gltf-binary","pocket-watch":"model/gltf-binary"}}</script>
@@ -2400,6 +2401,8 @@ class LuxuryViewer {
     this.playing = true;
     this.turntable = true;
     this.lastFrame = performance.now();
+    this.lastPaint = 0;
+    this.frameInterval = matchMedia("(pointer: coarse)").matches ? 1000 / 30 : 1000 / 60;
     this.closed = false;
 
     this.addLights(this.scene);
@@ -2544,6 +2547,11 @@ class LuxuryViewer {
 
   tick(now) {
     if (this.closed) return;
+    if (now - this.lastPaint < this.frameInterval - 1) {
+      this.frame = requestAnimationFrame(this.tick);
+      return;
+    }
+    this.lastPaint = now;
     const delta = Math.min((now - this.lastFrame) / 1000, .05);
     this.lastFrame = now;
     const target = this.claspOpen ? 1 : 0;
@@ -3245,14 +3253,19 @@ function loadModel(id) {
   if (publishedCatalog.models?.[id]) {
     return Promise.resolve(decodeBase64Model(publishedCatalog.models[id]));
   }
-  if (modelLoads.has(id)) return modelLoads.get(id);
+  if (modelLoads.has(id)) {
+    const cached = modelLoads.get(id);
+    modelLoads.delete(id); modelLoads.set(id, cached);
+    return cached;
+  }
   const promise = fetch("assets/models/" + encodeURIComponent(id) + ".glb")
     .then(response => {
       if (!response.ok) throw new Error("Unable to load the model.");
       return response.arrayBuffer();
     });
   modelLoads.set(id, promise);
-  promise.catch(() => modelLoads.delete(id));
+  if (modelLoads.size > 3) modelLoads.delete(modelLoads.keys().next().value);
+  promise.catch(() => { if (modelLoads.get(id) === promise) modelLoads.delete(id); });
   return promise;
 }
 
@@ -3619,7 +3632,7 @@ function setupMenus() {
   });
 }
 
-function openDetail(product, start3D = true) {
+function openDetail(product, start3D = false) {
   app.selected = product;
   const dialog = byId("detail-dialog");
   byId("detail-name").textContent = product.name;
@@ -3642,7 +3655,7 @@ async function renderDetailAngle(product, angle) {
     viewer = await newViewer(host);
     if (!viewer) return null;
     gltf = await viewer.parse(await loadModel(modelId), modelId === "khronos-chronograph");
-    const image = viewer.thumbnail(gltf, angle, Math.min(7680, Math.max(2048, Math.round(innerWidth * devicePixelRatio))));
+    const image = viewer.thumbnail(gltf, angle, Math.min(7680, Math.max(1024, Math.round(byId("detail-viewport").clientWidth * (devicePixelRatio || 1)))));
     if (renderedAngles.size >= 12) renderedAngles.delete(renderedAngles.keys().next().value);
     renderedAngles.set(key, image);
     return image;
@@ -3677,8 +3690,16 @@ function showDetailPhotos(product) {
   const image = document.createElement("img");
   image.className = "product-photo";
   image.alt = product.name;
+  image.decoding = "async";
+  image.fetchPriority = "high";
+  if (staticModels.has(modelId) && !product.gallery?.length && window.innerWidth < 3840) {
+    image.srcset = lucoraAsset("assets/hires/" + modelId + "-mobile.webp") + " 768w, " +
+      lucoraAsset("assets/hires/" + modelId + "-display.webp") + " 2048w";
+    image.sizes = "(max-width: 760px) 86vw, 600px";
+  }
   image.src = photos[0];
   viewport.appendChild(image);
+  let angleRequest = 0;
   for (const [index, url] of photos.entries()) {
     const button = document.createElement("button");
     button.type = "button";
@@ -3686,14 +3707,19 @@ function showDetailPhotos(product) {
     button.setAttribute("aria-pressed", String(index === 0));
     const thumbnail = document.createElement("img");
     thumbnail.loading = "lazy"; thumbnail.decoding = "async";
-    thumbnail.src = url;
+    thumbnail.src = index === 0 && staticModels.has(modelId) && !product.gallery?.length
+      ? lucoraAsset("assets/hires/" + modelId + "-mobile.webp") : url;
     thumbnail.alt = "";
     button.appendChild(thumbnail);
 
     button.addEventListener("click", async () => {
+      const request = ++angleRequest;
+      image.removeAttribute("srcset"); image.removeAttribute("sizes");
       image.src = url;
       for (const item of gallery.children) item.setAttribute("aria-pressed", String(item === button));
       if (index > 0 && staticModels.has(modelId) && !product.gallery?.length) {
+        await new Promise(resolve => setTimeout(resolve, 150));
+        if (request !== angleRequest || !image.isConnected) return;
         try {
           const rendered = await renderDetailAngle(product, index);
           if (rendered && image.isConnected && button.getAttribute("aria-pressed") === "true") image.src = rendered;
@@ -3716,7 +3742,13 @@ async function openDetail3D(product) {
   dialog.classList.remove("image-only");
   dialog.classList.add("showing-3d");
   byId("detail-gallery").hidden = true;
-  byId("detail-viewport").replaceChildren();
+  const viewport = byId("detail-viewport");
+  viewport.replaceChildren();
+  const status = document.createElement("span");
+  status.className = "model-loading"; status.setAttribute("role", "status");
+  status.textContent = translateUi("Loading 3D…"); viewport.appendChild(status);
+  const modelPromise = loadModel(mediaId);
+  modelPromise.catch(() => {});
   byId("detail-view-mode").textContent = "View photos";
   byId("detail-note").textContent = translateUi("Drag or use arrow keys / WASD to rotate. Pinch or use + / - to zoom. R resets.");
   if (!app.detailViewer) {
@@ -3725,20 +3757,21 @@ async function openDetail3D(product) {
     if (app.detailViewer) created?.dispose();
     else app.detailViewer = created;
   }
-  if (!app.detailViewer) return;
+  if (!app.detailViewer) { status.remove(); showDetailPhotos(product); return; }
   const viewer = app.detailViewer;
   viewer.resize();
   viewer.playing = app.motion;
   byId("motion-button").textContent = app.motion ? "Pause motion" : "Play motion";
   try {
     const modelId = product.modelId || product.id;
-    const buffer = await loadModel(modelId);
+    const buffer = await modelPromise;
     const gltf = await viewer.parse(buffer, modelId === "khronos-chronograph");
     if (request !== app.detailRequest || !dialog.open) {
       viewer.disposeModel(gltf.scene);
       return;
     }
     viewer.show(gltf, true);
+    status.remove();
     byId("clasp-toggle").hidden = product.category === "Straps" || !viewer.hasClasp();
     byId("clasp-toggle").textContent = "Open clasp";
   } catch (error) {
