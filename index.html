@@ -1948,13 +1948,60 @@ body { background: #080705; }
   .header-tools #language-select {grid-column:1 / 4;grid-row:2}
   .header-tools #currency-select {grid-column:4 / 7;grid-row:2}
 }
+
+/* Mobile watch gallery */
+@media (max-width: 760px) {
+  .showcase { grid-template-columns: minmax(0,1fr); gap: 12px; padding-inline: 10px; }
+  .showcase .product-area { order: 0; min-width: 0; }
+  .showcase .offer {
+    order: 1; min-height: 0; padding: 10px 12px;
+    display: flex; flex-direction: row; align-items: center;
+    justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .offer .offer-kicker, .offer > p { display: none; }
+  .offer h2 { margin: 0; font-size: 16px; }
+  .offer strong { font-size: 20px; line-height: 1; }
+  .offer .gold-button { margin: 0; padding: 7px 10px; font-size: 12px; }
+  .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .product { padding: 6px 7px 8px; }
+  .product-image { height: clamp(145px, 43vw, 235px); }
+  .product-name { font-size: 13px; line-height: 1.25; margin: 2px 0; }
+  .product-caption { font-size: 10px; line-height: 1.2; margin: 2px 0 4px; }
+  .product-bottom {
+    display: flex; flex-direction: row; align-items: center;
+    justify-content: flex-start; gap: 4px; flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .product-bottom .mini-button { padding: 5px 8px; font-size: 11px; min-height: 32px; }
+  .discount { top: 6px; left: 6px; padding: 2px 5px; font-size: 10px; }
+  .favorite { top: 4px; right: 4px; }
+}
+@media (max-width: 340px) {
+  .product-grid { grid-template-columns: minmax(0,1fr); }
+  .product-image { height: 220px; }
+}
+
+
+/* Aligned hero clock */
+@media (max-width: 760px) {
+  .hero-photo {
+    inset: 0 auto 0 40%;
+    width: auto; height: 100%; min-width: 100%;
+    aspect-ratio: 1040 / 349;
+    transform: translateX(-40%);
+    transform-origin: center;
+  }
+  .hero-photo img { object-position: center center; }
+}
+
 </style>
   <script type="application/json" id="store-config">{"name":"Lucora Watches","currency":"EGP","phone":"","whatsapp":"","email":"","commerce":{"base":"EGP","rates":{},"ordersEnabled":true,"support":"","shippingEnabled":false,"shipping":[],"walletNumber":"","walletEnabled":false},"whatsappGroup":"","website":""}</script>
   <script type="application/json" id="catalog-config">{"revision":"lucora-client-3d-1","products":[{"id":"khronos-chronograph","name":"Midnight Chronograph","category":"Luxury","price":18500,"oldPrice":23000},{"id":"dress-watch","name":"Classic Dress","category":"Luxury","price":14200,"oldPrice":16700},{"id":"dive-watch","name":"Ocean Diver","category":"Sport","price":9800,"oldPrice":14000},{"id":"chronograph-watch","name":"Classic Chronograph","category":"Sport","price":11900,"oldPrice":14500},{"id":"art-deco-watch","name":"Art Deco","category":"Women","price":8700,"oldPrice":10200},{"id":"pilot-watch","name":"Pilot Edition","category":"Men","price":10500,"oldPrice":12300},{"id":"field-watch","name":"Field Edition","category":"Sport","price":7900,"oldPrice":9400},{"id":"digital-watch","name":"Digital Edition","category":"Smart","price":4100,"oldPrice":4900},{"id":"fitness-band","name":"Fitness Band","category":"Smart","price":2600,"oldPrice":3100},{"id":"pocket-watch","name":"Heritage Pocket","category":"Luxury","price":8300,"oldPrice":9900}],"models":{},"modelNames":{},"mediaTypes":{"khronos-chronograph":"model/gltf-binary","dress-watch":"model/gltf-binary","dive-watch":"model/gltf-binary","skeleton-watch":"model/gltf-binary","cocktail-watch":"model/gltf-binary","smartwatch":"model/gltf-binary","chronograph-watch":"model/gltf-binary","art-deco-watch":"model/gltf-binary","pilot-watch":"model/gltf-binary","field-watch":"model/gltf-binary","digital-watch":"model/gltf-binary","fitness-band":"model/gltf-binary","pocket-watch":"model/gltf-binary"}}</script>
-  <script src="./assets/live-engine.js"></script>
+  <!-- The 3D engine loads when a 3D view is opened. -->
   <script src="./assets/translations.js"></script>
   <script src="./assets/currency-rates.js"></script>
   <script src="./assets/international.js"></script>
+<style>#detail-book,#whatsapp-button{display:none!important}</style>
 </head>
 <body>
   <!-- Reusable interface icons -->
@@ -2040,9 +2087,6 @@ body { background: #080705; }
         <input id="search" type="search" placeholder="Search for watches..." aria-label="Search watches">
         <svg class="icon"><use href="#i-search"></use></svg>
       </label>
-      <button class="icon-button" id="profile-button" aria-label="Store settings">
-        <svg class="icon"><use href="#i-user"></use></svg>
-      </button>
       <button class="icon-button" id="favorites-button" aria-label="Favorites">
         <svg class="icon"><use href="#i-heart"></use></svg><span class="badge" id="favorite-count" hidden="">0</span>
       </button>
@@ -2060,7 +2104,7 @@ body { background: #080705; }
     <section class="hero" id="home">
       <div class="hero-art" id="hero-art">
         <div class="hero-photo">
-          <img src="./assets/lucora-hero-reference.jpg" alt="Gold and black watch on a dark stone surface">
+          <img src="./assets/lucora-hero-reference.jpg" srcset="./assets/hires/hero-2080.webp 2080w, ./assets/hires/hero-4160.webp 4160w, ./assets/hires/hero-7680.webp 7680w" sizes="(max-width: 760px) 600px, 68vw" fetchpriority="high" decoding="async" alt="Gold and black watch on a dark stone surface">
           <svg class="background-clock" viewBox="0 0 1040 349" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <clipPath id="clock-background-only">
@@ -2162,7 +2206,7 @@ body { background: #080705; }
     </section>
 
     <!-- Category strip -->
-    <section class="categories" id="categories" aria-label="أقسام الساعات"><button type="button" class="category" data-category="Men" aria-pressed="false"><img alt="" data-model-image="category-skeleton-watch" src="./assets/thumbnails/skeleton-watch-0.png"><span>Men's Watches <b>→</b></span></button><button type="button" class="category" data-category="Women" aria-pressed="false"><img alt="" data-model-image="category-cocktail-watch" src="./assets/thumbnails/cocktail-watch-0.png"><span>Women's Watches <b>→</b></span></button><button type="button" class="category" data-category="Smart" aria-pressed="false"><img alt="" data-model-image="category-smartwatch" src="./assets/thumbnails/smartwatch-0.png"><span>Smart Watches <b>→</b></span></button><button type="button" class="category" data-category="Luxury" aria-pressed="false"><img alt="" data-model-image="category-dress-watch" src="./assets/thumbnails/dress-watch-0.png"><span>Luxury Collection <b>→</b></span></button><button type="button" class="category" data-category="Sport" aria-pressed="false"><img alt="" data-model-image="category-dive-watch" src="./assets/thumbnails/dive-watch-0.png"><span>Sport Watches <b>→</b></span></button></section>
+    <section class="categories" id="categories" aria-label="أقسام الساعات"><button type="button" class="category" data-category="Men" aria-pressed="false"><img alt="" data-model-image="category-skeleton-watch" src="./assets/hires/skeleton-watch-mobile.webp"><span>Men's Watches <b>→</b></span></button><button type="button" class="category" data-category="Women" aria-pressed="false"><img alt="" data-model-image="category-cocktail-watch" src="./assets/hires/cocktail-watch-mobile.webp"><span>Women's Watches <b>→</b></span></button><button type="button" class="category" data-category="Smart" aria-pressed="false"><img alt="" data-model-image="category-smartwatch" src="./assets/hires/smartwatch-mobile.webp"><span>Smart Watches <b>→</b></span></button><button type="button" class="category" data-category="Luxury" aria-pressed="false"><img alt="" data-model-image="category-dress-watch" src="./assets/hires/dress-watch-mobile.webp"><span>Luxury Collection <b>→</b></span></button><button type="button" class="category" data-category="Sport" aria-pressed="false"><img alt="" data-model-image="category-dive-watch" src="./assets/hires/dive-watch-mobile.webp"><span>Sport Watches <b>→</b></span></button></section>
 
     <!-- Featured products -->
     <section class="showcase" id="bestsellers">
@@ -2180,7 +2224,7 @@ body { background: #080705; }
           <span class="bar-line"></span>
           <button class="mini-button" id="view-all">View All →</button>
         </div>
-        <div class="product-grid" id="product-grid"><article class="product"><button type="button" class="product-image" aria-label="استعرض كرونوغراف ميدنايت"><img alt="" data-model-image="khronos-chronograph" src="./assets/thumbnails/khronos-chronograph-0.png"></button><span class="discount">-20%</span><button type="button" class="favorite" aria-label="أضف للمفضلة كرونوغراف ميدنايت" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button><button type="button" class="product-name">Midnight Chronograph</button><p class="product-caption">★ ★ ★ ★ ★  ·  Studio collection</p><div class="product-bottom"><div><del class="old-price">٢٣٬٠٠٠ EGP</del> <span class="price">١٨٬٥٠٠ EGP</span></div><button type="button" class="mini-button order-action"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg> Add</button></div></article><article class="product"><button type="button" class="product-image" aria-label="استعرض كلاسيك دريس"><img alt="" data-model-image="dress-watch" src="./assets/thumbnails/dress-watch-0.png"></button><span class="discount">-15%</span><button type="button" class="favorite" aria-label="أضف للمفضلة كلاسيك دريس" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button><button type="button" class="product-name">Classic Dress</button><p class="product-caption">★ ★ ★ ★ ★  ·  Studio collection</p><div class="product-bottom"><div><del class="old-price">١٦٬٧٠٠ EGP</del> <span class="price">١٤٬٢٠٠ EGP</span></div><button type="button" class="mini-button order-action"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg> Add</button></div></article><article class="product"><button type="button" class="product-image" aria-label="استعرض أوشن دايفر"><img alt="" data-model-image="dive-watch" src="./assets/thumbnails/dive-watch-0.png"></button><span class="discount">-30%</span><button type="button" class="favorite" aria-label="أضف للمفضلة أوشن دايفر" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button><button type="button" class="product-name">Ocean Diver</button><p class="product-caption">★ ★ ★ ★ ★  ·  Studio collection</p><div class="product-bottom"><div><del class="old-price">١٤٬٠٠٠ EGP</del> <span class="price">٩٬٨٠٠ EGP</span></div><button type="button" class="mini-button order-action"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg> Add</button></div></article><article class="product"><button type="button" class="product-image" aria-label="استعرض سكيلتون أوتوماتيك"><img alt="" data-model-image="skeleton-watch" src="./assets/thumbnails/skeleton-watch-0.png"></button><span class="discount">-18%</span><button type="button" class="favorite" aria-label="أضف للمفضلة سكيلتون أوتوماتيك" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button><button type="button" class="product-name">Skeleton Automatic</button><p class="product-caption">★ ★ ★ ★ ★  ·  Studio collection</p><div class="product-bottom"><div><del class="old-price">٢٦٬٤٠٠ EGP</del> <span class="price">٢١٬٦٠٠ EGP</span></div><button type="button" class="mini-button order-action"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg> Add</button></div></article></div>
+        <div class="product-grid" id="product-grid"><article class="product"><button type="button" class="product-image" aria-label="استعرض كرونوغراف ميدنايت"><img alt="" data-model-image="khronos-chronograph" src="./assets/hires/khronos-chronograph-mobile.webp"></button><span class="discount">-20%</span><button type="button" class="favorite" aria-label="أضف للمفضلة كرونوغراف ميدنايت" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button><button type="button" class="product-name">Midnight Chronograph</button><p class="product-caption">★ ★ ★ ★ ★  ·  Studio collection</p><div class="product-bottom"><div><del class="old-price">٢٣٬٠٠٠ EGP</del> <span class="price">١٨٬٥٠٠ EGP</span></div><button type="button" class="mini-button order-action"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg> Add</button></div></article><article class="product"><button type="button" class="product-image" aria-label="استعرض كلاسيك دريس"><img alt="" data-model-image="dress-watch" src="./assets/hires/dress-watch-mobile.webp"></button><span class="discount">-15%</span><button type="button" class="favorite" aria-label="أضف للمفضلة كلاسيك دريس" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button><button type="button" class="product-name">Classic Dress</button><p class="product-caption">★ ★ ★ ★ ★  ·  Studio collection</p><div class="product-bottom"><div><del class="old-price">١٦٬٧٠٠ EGP</del> <span class="price">١٤٬٢٠٠ EGP</span></div><button type="button" class="mini-button order-action"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg> Add</button></div></article><article class="product"><button type="button" class="product-image" aria-label="استعرض أوشن دايفر"><img alt="" data-model-image="dive-watch" src="./assets/hires/dive-watch-mobile.webp"></button><span class="discount">-30%</span><button type="button" class="favorite" aria-label="أضف للمفضلة أوشن دايفر" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button><button type="button" class="product-name">Ocean Diver</button><p class="product-caption">★ ★ ★ ★ ★  ·  Studio collection</p><div class="product-bottom"><div><del class="old-price">١٤٬٠٠٠ EGP</del> <span class="price">٩٬٨٠٠ EGP</span></div><button type="button" class="mini-button order-action"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg> Add</button></div></article><article class="product"><button type="button" class="product-image" aria-label="استعرض سكيلتون أوتوماتيك"><img alt="" data-model-image="skeleton-watch" src="./assets/hires/skeleton-watch-mobile.webp"></button><span class="discount">-18%</span><button type="button" class="favorite" aria-label="أضف للمفضلة سكيلتون أوتوماتيك" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button><button type="button" class="product-name">Skeleton Automatic</button><p class="product-caption">★ ★ ★ ★ ★  ·  Studio collection</p><div class="product-bottom"><div><del class="old-price">٢٦٬٤٠٠ EGP</del> <span class="price">٢١٬٦٠٠ EGP</span></div><button type="button" class="mini-button order-action"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg> Add</button></div></article></div>
         <p class="empty-message" id="empty-message" hidden="">No matching watches found.</p>
       </div>
     </section>
@@ -2191,7 +2235,7 @@ body { background: #080705; }
       <svg class="brand-crown" aria-hidden="true"><use href="#i-crown"></use></svg><span class="brand-word">LUCORA<small>WATCHES</small></span>
     </a>
     <button class="footer-motto" id="footer-about" type="button" title="About Lucora">More than a brand ... It's a lifestyle</button>
-    <div class="footer-contact" id="footer-contact"><button class="mini-button">Contact</button> <button class="mini-button">Store settings</button></div>
+    <div class="footer-contact" id="footer-contact"><button class="mini-button">Contact</button> </div>
   </footer>
   <nav class="mobile-dock" aria-label="التنقل على الهاتف">
     <a href="#home"><span class="dock-symbol" aria-hidden="true">⌂</span>Home</a>
@@ -2234,90 +2278,6 @@ body { background: #080705; }
     </div>
     <div id="list-content"></div>
     <div id="list-actions"></div>
-  </dialog>
-  <dialog id="profile-dialog" class="list-dialog">
-    <div class="dialog-header">
-      <h2>Store settings</h2>
-      <button class="close-button" data-close="profile-dialog" aria-label="Close">×</button>
-    </div>
-    <form id="profile-form">
-      <label>Your name <input id="profile-name" type="text" maxlength="60" autocomplete="name"></label>
-      <label>Theme <select id="theme-select"><option value="dark">Dark</option><option value="light">Light theme</option></select></label>
-      <label>Hero motion <input id="motion-select" type="checkbox"></label>
-      <label>Store WhatsApp number <input id="store-whatsapp" type="tel" autocomplete="tel" placeholder="مفتاح الدولة والرقم"></label>
-      <label>WhatsApp group link <input id="store-whatsapp-group" type="url" placeholder="https://chat.whatsapp.com/..."></label>
-      <label>Store phone <input id="store-phone" type="tel"></label>
-      <label>Store email <input id="store-email" type="email"></label>
-      <label>Website URL <input id="store-website" type="url" placeholder="https://example.com"></label>
-      <p class="dialog-note">Use a public HTTPS address. Google indexing depends on your hosting and site settings.</p>
-      <p class="dialog-note">Save locally, or download the updated page to publish these details for everyone.</p>
-      <button class="mini-button" id="manage-watches" type="button">Manage watches</button>
-      <button class="mini-button" id="manage-commerce" type="button">Currency, orders & shipping</button>
-      <button class="gold-button" type="submit">Save settings</button>
-      <button class="mini-button" type="button" id="publish-settings">Update Lucora</button>
-    </form>
-  </dialog>
-  <dialog id="commerce-dialog" class="catalog-dialog">
-    <div class="dialog-header">
-      <h2>Currency, orders & shipping</h2>
-      <button class="close-button" data-close="commerce-dialog" aria-label="Close">×</button>
-    </div>
-    <form id="commerce-form">
-      <label>Base currency <select id="base-currency"></select></label>
-      <p class="dialog-note">Prices are converted using reference exchange rates.</p>
-            <label class="check-label"><input id="orders-enabled" type="checkbox"> Accept orders</label>
-      <label>Order support message <textarea id="order-support" rows="2" maxlength="300"></textarea></label>
-      <label class="check-label"><input id="shipping-enabled" type="checkbox"> Offer shipping choices</label>
-      <div id="shipping-options"></div>
-      <button class="mini-button" id="add-shipping" type="button">Add shipping option</button>
-      <h3>Payment methods</h3>
-      <p class="dialog-note">Configure receiving details for each payment method.</p>
-      <div id="payment-settings"></div>
-            <p class="dialog-note">Confirm the transfer with the store.</p>
-      <p id="commerce-status" class="dialog-note" role="status"></p>
-      <div class="catalog-actions">
-        <button class="gold-button" type="submit">Save settings</button>
-        <button class="mini-button" id="publish-commerce" type="button">Update Lucora</button>
-      </div>
-    </form>
-  </dialog>
-  <dialog id="catalog-dialog" class="catalog-dialog">
-    <div class="dialog-header">
-      <h2>Manage watches</h2>
-      <button class="close-button" data-close="catalog-dialog" aria-label="Close">×</button>
-    </div>
-    <p class="dialog-note">Edit your local catalog, then download the updated page to publish it.</p>
-    <div class="catalog-layout">
-      <div>
-        <button class="mini-button" id="new-watch" type="button">Add a watch</button>
-        <div id="catalog-list"></div>
-      </div>
-      <form id="catalog-form">
-        <h3 id="catalog-form-title">Add a watch</h3>
-        <p class="dialog-note">Base currency <output id="catalog-base-label"></output></p>
-        <label>Watch name <input id="catalog-name" type="text" required="" maxlength="100"></label>
-        <label>Category <select id="catalog-category"><option value="Men">Men's Watches</option><option value="Women">Women's Watches</option><option value="Smart">Smart Watches</option><option value="Luxury">Luxury Collection</option><option value="Sport">Sport Watches</option><option value="Straps">Watch Straps</option></select></label>
-        <label>Price <input id="catalog-price" type="number" min="0" step=".01" required=""></label>
-        <label>Previous price (optional) <input id="catalog-old-price" type="number" min="0" step=".01"></label>
-        <label>Existing photo or 3D model <select id="catalog-model"></select></label>
-        <label>Upload a photo or GLB (optional)
-          <input id="catalog-file" type="file" accept=".glb,.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp,model/gltf-binary">
-        </label>
-        <label>Gallery photos from different angles (up to 6)
-          <input id="catalog-gallery" type="file" accept="image/jpeg,image/png,image/webp" multiple="">
-        </label>
-        <label class="check-label"><input id="clear-gallery" type="checkbox"> Remove custom gallery</label>
-        <p class="dialog-note" id="catalog-status" role="status"></p>
-        <div class="catalog-actions">
-          <button class="gold-button" type="submit">Save watch</button>
-          <button class="mini-button" id="delete-watch" type="button">Remove watch</button>
-        </div>
-      </form>
-    </div>
-    <div class="catalog-actions">
-      <button class="gold-button" id="publish-catalog" type="button">Update Lucora</button>
-      <button class="mini-button" id="discard-catalog" type="button">Discard local changes</button>
-    </div>
   </dialog>
   <dialog id="booking-dialog" class="list-dialog">
     <div class="dialog-header">
@@ -2365,14 +2325,23 @@ body { background: #080705; }
     <div id="info-content"></div>
   </dialog>
   <script>
-const engineBundle = window.LucoraEngine || window.LucoraEngine || {};
-const {
-  THREE,
-  OrbitControls,
-  GLTFLoader,
-  RoomEnvironment
-} = engineBundle;
 
+let THREE, OrbitControls, GLTFLoader, RoomEnvironment;
+let enginePromise;
+async function ensureLucoraEngine() {
+  if (!window.LucoraEngine) {
+    enginePromise ||= new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "assets/live-engine.js";
+      script.onload = resolve;
+      script.onerror = () => { script.remove(); enginePromise = null; reject(Error("3D engine unavailable")); };
+      document.head.appendChild(script);
+    });
+    await enginePromise;
+  }
+  ({ THREE, OrbitControls, GLTFLoader, RoomEnvironment } = window.LucoraEngine);
+}
+function lucoraAsset(path) { return window.LucoraEmbedded?.asset(path) || path; }
 // A locally bundled Three.js engine powers the live model viewer.
 class LuxuryViewer {
   constructor(host) {
@@ -2383,16 +2352,40 @@ class LuxuryViewer {
     this.renderer = new THREE.WebGLRenderer({
       alpha: true,
       antialias: true,
-      preserveDrawingBuffer: true
+      preserveDrawingBuffer: false,
+      powerPreference: "high-performance"
     });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+    this.needsRender = true;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.25;
     host.appendChild(this.renderer.domElement);
+    const canvas = this.renderer.domElement;
+    canvas.tabIndex = 0;
+    canvas.setAttribute("aria-label", "3D watch. Drag or use arrow keys to rotate, plus and minus to zoom, R to reset.");
+    canvas.addEventListener("pointerdown", () => canvas.focus({preventScroll:true}));
+    canvas.addEventListener("keydown", (event) => {
+      const key = event.key.toLowerCase();
+      const moves = {arrowleft:[-.12,0],a:[-.12,0],arrowright:[.12,0],d:[.12,0],
+        arrowup:[0,-.12],w:[0,-.12],arrowdown:[0,.12],s:[0,.12]};
+      if (moves[key]) {
+        const offset = this.camera.position.clone().sub(this.controls.target);
+        const orbit = new THREE.Spherical().setFromVector3(offset);
+        orbit.theta += moves[key][0]; orbit.phi = Math.max(.05, Math.min(Math.PI-.05, orbit.phi + moves[key][1]));
+        this.camera.position.copy(this.controls.target).add(new THREE.Vector3().setFromSpherical(orbit));
+      } else if (["+", "=", "-", "_"].includes(key)) {
+        const offset = this.camera.position.clone().sub(this.controls.target);
+        const distance = Math.max(this.controls.minDistance, Math.min(this.controls.maxDistance,
+          offset.length() * (key === "-" || key === "_" ? 1.12 : .89)));
+        this.camera.position.copy(this.controls.target).add(offset.setLength(distance));
+      } else if (key === "r") this.resetCamera();
+      else return;
+      event.preventDefault(); this.controls.update(); this.needsRender = true;
+    });
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
+    this.controls.addEventListener("change", () => { this.needsRender = true; });
     this.controls.enablePan = false;
     this.controls.minDistance = 1.8;
     this.controls.maxDistance = 9;
@@ -2440,12 +2433,31 @@ class LuxuryViewer {
     const height = Math.max(1, this.host.clientHeight);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
+    const gl = this.renderer.getContext();
+    const limits = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+    const budget = matchMedia("(pointer: coarse)").matches ? 4194304 : 33177600;
+    const ratio = Math.min(devicePixelRatio || 1, 3, limits[0]/width, limits[1]/height,
+      Math.sqrt(budget/(width*height)));
+    this.renderer.setPixelRatio(Math.max(.5, ratio));
     this.renderer.setSize(width, height, false);
+    this.needsRender = true;
   }
 
   async parse(buffer, gold = false) {
     const gltf = await this.loader.parseAsync(buffer, "");
     if (gold) await this.applyGoldVariant(gltf);
+    gltf.scene.traverse((node) => {
+      if (!node.isMesh) return;
+      for (const material of Array.isArray(node.material) ? node.material : [node.material]) {
+        if (material?.transmission > 0 && /glass|crystal/i.test(material.name)) {
+          material.transmission = 0;
+          material.transparent = true;
+          material.opacity = .06;
+          material.depthWrite = false;
+          material.needsUpdate = true;
+        }
+      }
+    });
     return gltf;
   }
 
@@ -2546,8 +2558,11 @@ class LuxuryViewer {
         this.root.rotation.y = Math.sin(this.elapsed * .55) * .12;
       }
     }
-    this.controls.update();
-    this.renderer.render(this.scene, this.camera);
+    const changed = this.controls.update();
+    if (this.playing || this.needsRender || changed) {
+      this.renderer.render(this.scene, this.camera);
+      this.needsRender = false;
+    }
     this.frame = requestAnimationFrame(this.tick);
   }
 
@@ -2631,22 +2646,23 @@ class LuxuryViewer {
     return this.claspOpen;
   }
 
-  thumbnail(gltf) {
+  thumbnail(gltf, angle = 0, resolution = 2048) {
+    resolution = Math.min(resolution, this.renderer.capabilities.maxTextureSize, 8192);
     const scene = new THREE.Scene();
     scene.environment = this.scene.environment;
     this.addLights(scene);
     const group = this.normalize(gltf.scene);
-    group.rotation.y = -.2;
+    group.rotation.y = -.2 + angle * Math.PI / 3;
     group.rotation.x = .08;
     scene.add(group);
     const camera = new THREE.PerspectiveCamera(35, 4 / 3, .01, 100);
-    camera.position.set(0, .1, 4.5);
+    camera.position.set(0, .1, 5.5);
     camera.lookAt(0, 0, 0);
     const ratio = this.renderer.getPixelRatio();
     this.renderer.setPixelRatio(1);
-    this.renderer.setSize(400, 300, false);
+    this.renderer.setSize(resolution, Math.round(resolution * .75), false);
     this.renderer.render(scene, camera);
-    const image = this.renderer.domElement.toDataURL("image/png");
+    const image = this.renderer.domElement.toDataURL("image/webp", .95);
     this.renderer.setPixelRatio(ratio);
     this.resize();
     return image;
@@ -2697,6 +2713,7 @@ class LuxuryViewer {
 
 // Interface translations. Product identifiers and store contact details stay unchanged.
 const ARABIC = {
+  "Drag or use arrow keys / WASD to rotate. Pinch or use + / - to zoom. R resets.": "اسحب أو استخدم الأسهم وWASD للدوران. قرّب بإصبعين أو استخدم + و- للتكبير. اضغط R لإعادة العرض.",
   "Watch Straps": "أساور الساعات",
   "Gallery photos from different angles (up to 6)": "صور من زوايا مختلفة (حتى 6)",
   "Remove custom gallery": "إزالة الصور المضافة",
@@ -2736,12 +2753,12 @@ const ARABIC = {
   "LUCORA | Luxury Watch Gallery": "لوكورا | معرض الساعات الفاخرة",
   "Lucora home": "الصفحة الرئيسية للـوكر",
   "Mobile navigation": "التنقل على الهاتف",
-  "LUCORA COLLECTION": "مجموعة لوكر",
-  "LUCORA 3D STUDIO": "استوديو لوكر ثلاثي الأبعاد",
-  "Lucora Smart": "لوكر الذكية",
-  "About Lucora": "عن لوكر",
-  "Explore the Lucora watch collection, view models in 3D and prepare your order.": "استعرض مجموعة ساعات لوكر وشاهد المجسمات وجهّز طلبك.",
-  "Hello, I would like to ask about Lucora watches.": "مرحباً، أريد الاستفسار عن ساعات لوكر.",
+  "LUCORA COLLECTION": "مجموعة لوكورا",
+  "LUCORA 3D STUDIO": "استوديو لوكورا ثلاثي الأبعاد",
+  "Lucora Smart": "لوكورا الذكية",
+  "About Lucora": "عن لوكورا",
+  "Explore the Lucora watch collection, view models in 3D and prepare your order.": "استعرض مجموعة ساعات لوكورا وشاهد المجسمات وجهّز طلبك.",
+  "Hello, I would like to ask about Lucora watches.": "مرحباً، أريد الاستفسار عن ساعات لوكورا.",
   "Language": "اللغة",
   "Home": "الرئيسية",
   "Shop": "المتجر",
@@ -2830,7 +2847,7 @@ const ARABIC = {
   "Save locally, or download the updated page to publish these details for everyone.": "احفظ على الجهاز أو نزّل الصفحة المحدثة لنشر البيانات للجميع.",
   "Add a GLB model": "أضف مجسماً بصيغة GLB",
   "Save settings": "حفظ الإعدادات",
-  "Update Lucora": "تحديث لوكر",
+  "Export storefront": "تصدير صفحة المتجر",
   "Book a watch": "حجز ساعة",
   "Your name": "اسمك",
   "Note (optional)": "ملاحظة اختيارية",
@@ -3084,10 +3101,10 @@ function startI18n() {
 // The owner can update these settings from the Store settings dialog.
 const pageTemplate = "<!doctype html>\n" + document.documentElement.outerHTML;
 const publishedStore = JSON.parse(document.getElementById("store-config").textContent);
-const localStore = readLocal("store-settings", {});
+const localStore = {};
 const STORE = {
   ...publishedStore,
-  ...localStore
+  ...localStore, whatsapp:"", whatsappGroup:"", phone:"", email:"", website:""
 };
 
 // Prices and discounts are demonstration values.
@@ -3110,7 +3127,7 @@ const DEFAULT_PRODUCTS = [
 
 const publishedCatalog = JSON.parse(document.getElementById("catalog-config").textContent);
 const catalogRevision = publishedCatalog.revision || "initial";
-const catalogDraft = readLocal("catalog", null);
+const catalogDraft = null;
 const localCatalog = Array.isArray(catalogDraft) ? catalogDraft
   : catalogDraft?.baseRevision === catalogRevision ? catalogDraft.products : null;
 const PRODUCTS = (Array.isArray(localCatalog) ? localCatalog
@@ -3181,7 +3198,7 @@ if (savedCart && typeof savedCart === "object") {
 
 const byId = (id) => document.getElementById(id);
 const productById = (id) => PRODUCTS.find((product) => product.id === id);
-const staticModels = new Set(DEFAULT_PRODUCTS.map((product) => product.id));
+const staticModels = new Set([...DEFAULT_PRODUCTS.map((product) => product.id), "skeleton-watch", "cocktail-watch", "smartwatch", "loker-rugged-watch"]);
 const modelLoads = new Map();
 const previewKeys = new Set();
 let previewQueue = Promise.resolve();
@@ -3252,8 +3269,9 @@ function decodeBase64Model(encoded) {
   return bytes.buffer;
 }
 
-function newViewer(host) {
+async function newViewer(host) {
   try {
+    await ensureLucoraEngine();
     return new LuxuryViewer(host);
   } catch (error) {
     const message = document.createElement("p");
@@ -3268,25 +3286,33 @@ function previewImage(id, alt = "") {
   const image = document.createElement("img");
   image.alt = alt;
   image.dataset.modelImage = id;
+  image.loading = "lazy";
+  image.decoding = "async";
   const product = productById(id);
   const modelId = id.startsWith("category-") ? id.slice(9) : product?.modelId || product?.id;
   if (product?.gallery?.length) app.previews.set(id, product.gallery[0]);
   else if (modelId && staticModels.has(modelId)) app.previews.set(id, staticPreviewUrl(modelId, 0));
   else if (modelId && isPhoto(modelId)) app.previews.set(id, photoUrl(modelId));
   image.hidden = !app.previews.has(id);
+  if (modelId && staticModels.has(modelId) && !product?.gallery?.length) {
+    image.srcset = lucoraAsset("assets/hires/" + modelId + "-mobile.webp") + " 768w, " +
+      lucoraAsset("assets/hires/" + modelId + "-display.webp") + " 2048w";
+    image.sizes = "(max-width: 760px) 44vw, 20vw";
+  }
   if (!image.hidden) image.src = app.previews.get(id);
   return image;
 }
 
 function staticPreviewUrl(modelId, angle) {
+  if (angle === 0 && staticModels.has(modelId)) return lucoraAsset("assets/hires/" + modelId + "-mobile.webp");
   const folder = angle === 0 ? "tiles" : "thumbnails";
-  return "assets/" + folder + "/" + modelId + "-" + angle + ".png";
+  return lucoraAsset("assets/" + folder + "/" + modelId + "-" + angle + ".png");
 }
 
 function detailPhotos(product) {
   if (Array.isArray(product.gallery) && product.gallery.length) return product.gallery;
   const modelId = product.modelId || product.id;
-  if (staticModels.has(modelId)) return Array.from({ length: 6 }, (_, i) => staticPreviewUrl(modelId, i));
+  if (staticModels.has(modelId)) return Array.from({ length: 6 }, (_, i) => i === 0 ? lucoraAsset("assets/hires/" + modelId + ((!window.LucoraEmbedded && matchMedia("(min-width: 3840px)").matches) ? "-8k.webp" : "-display.webp")) : staticPreviewUrl(modelId, i));
   if (isPhoto(modelId)) return [photoUrl(modelId)];
   return app.previews.has(product.id) ? [app.previews.get(product.id)] : [];
 }
@@ -3602,6 +3628,29 @@ function openDetail(product, start3D = true) {
   if (start3D && !isPhoto(product.modelId || product.id)) openDetail3D(product);
 }
 
+
+const renderedAngles = new Map();
+async function renderDetailAngle(product, angle) {
+  const modelId = product.modelId || product.id;
+  const key = modelId + "::" + angle;
+  if (renderedAngles.has(key)) return renderedAngles.get(key);
+  const host = document.createElement("div");
+  Object.assign(host.style, {position:"fixed",left:"-10000px",width:"400px",height:"300px",pointerEvents:"none"});
+  document.body.appendChild(host);
+  let viewer, gltf;
+  try {
+    viewer = await newViewer(host);
+    if (!viewer) return null;
+    gltf = await viewer.parse(await loadModel(modelId), modelId === "khronos-chronograph");
+    const image = viewer.thumbnail(gltf, angle, Math.min(7680, Math.max(2048, Math.round(innerWidth * devicePixelRatio))));
+    if (renderedAngles.size >= 12) renderedAngles.delete(renderedAngles.keys().next().value);
+    renderedAngles.set(key, image);
+    return image;
+  } finally {
+    if (gltf && viewer) viewer.disposeModel(gltf.scene);
+    viewer?.dispose(); host.remove();
+  }
+}
 function showDetailPhotos(product) {
   app.detailRequest++;
   if (app.detailViewer) {
@@ -3636,12 +3685,20 @@ function showDetailPhotos(product) {
     button.setAttribute("aria-label", translateUi("Angle") + " " + (index + 1));
     button.setAttribute("aria-pressed", String(index === 0));
     const thumbnail = document.createElement("img");
+    thumbnail.loading = "lazy"; thumbnail.decoding = "async";
     thumbnail.src = url;
     thumbnail.alt = "";
     button.appendChild(thumbnail);
-    button.addEventListener("click", () => {
+
+    button.addEventListener("click", async () => {
       image.src = url;
       for (const item of gallery.children) item.setAttribute("aria-pressed", String(item === button));
+      if (index > 0 && staticModels.has(modelId) && !product.gallery?.length) {
+        try {
+          const rendered = await renderDetailAngle(product, index);
+          if (rendered && image.isConnected && button.getAttribute("aria-pressed") === "true") image.src = rendered;
+        } catch (error) { console.warn("Angle preview unavailable", error); }
+      }
     });
     gallery.appendChild(button);
   }
@@ -3661,8 +3718,13 @@ async function openDetail3D(product) {
   byId("detail-gallery").hidden = true;
   byId("detail-viewport").replaceChildren();
   byId("detail-view-mode").textContent = "View photos";
-  byId("detail-note").textContent = "Drag to rotate. Scroll to zoom.";
-  if (!app.detailViewer) app.detailViewer = newViewer(byId("detail-viewport"));
+  byId("detail-note").textContent = translateUi("Drag or use arrow keys / WASD to rotate. Pinch or use + / - to zoom. R resets.");
+  if (!app.detailViewer) {
+    const created = await newViewer(byId("detail-viewport"));
+    if (request !== app.detailRequest || !dialog.open) { created?.dispose(); return; }
+    if (app.detailViewer) created?.dispose();
+    else app.detailViewer = created;
+  }
   if (!app.detailViewer) return;
   const viewer = app.detailViewer;
   viewer.resize();
@@ -3720,7 +3782,7 @@ function setupDetail() {
     if (app.detailViewer) app.detailViewer.speed = Number(event.target.value);
   });
   byId("detail-light").addEventListener("input", (event) => {
-    if (app.detailViewer) app.detailViewer.renderer.toneMappingExposure = Number(event.target.value);
+    if (app.detailViewer) { app.detailViewer.renderer.toneMappingExposure = Number(event.target.value); app.detailViewer.needsRender = true; }
   });
   byId("detail-add").addEventListener("click", () => {
     if (!app.selected) return;
@@ -3829,7 +3891,8 @@ async function selectSlide(index) {
     host.appendChild(makeProductPhoto(modelId, product.name));
     return;
   }
-  const viewer = newViewer(host);
+  const viewer = await newViewer(host);
+  if (request !== app.heroRequest) { viewer?.dispose(); host.remove(); return; }
   app.heroViewer = viewer;
   if (!viewer) return;
   viewer.playing = app.motion;
@@ -3946,7 +4009,7 @@ async function generatePreviews(products) {
     pointerEvents: "none"
   });
   document.body.appendChild(host);
-  const viewer = newViewer(host);
+  const viewer = await newViewer(host);
   if (!viewer) {
     host.remove();
     return;
@@ -3983,33 +4046,11 @@ function showInfo(title, message) {
 function renderContact() {
   const host = byId("footer-contact");
   host.replaceChildren();
-  const links = [
-    ["Phone", STORE.phone, "tel:" + STORE.phone.replace(/[^+0-9]/g, "")],
-    ["WhatsApp", STORE.whatsapp, "https://wa.me/" + STORE.whatsapp.replace(/\D/g, "")],
-    ["WhatsApp group", STORE.whatsappGroup, STORE.whatsappGroup],
-    ["Email", STORE.email, "mailto:" + STORE.email]
-  ];
-  for (const [label, value, href] of links) {
-    if (!value) continue;
-    const link = document.createElement("a");
-    link.href = href;
-    link.textContent = label;
-    host.append(link, document.createTextNode(" "));
-  }
-  if (!host.children.length) {
-    const button = document.createElement("button");
-    button.className = "mini-button";
-    button.textContent = "Contact";
-    button.addEventListener("click", () => showInfo("Contact", "Store contact details will be available soon."));
-    host.appendChild(button);
-  }
-  const settings = document.createElement("button");
-  settings.className = "mini-button";
-  settings.textContent = "Store settings";
-  settings.addEventListener("click", () => byId("profile-dialog").showModal());
-  host.append(document.createTextNode(" "), settings);
+  const button = document.createElement("button");
+  button.className = "mini-button"; button.textContent = "Contact";
+  button.addEventListener("click", showContactOptions);
+  host.appendChild(button);
 }
-
 function whatsappNumber(value) {
   let digits = String(value || "").replace(/\D/g, "");
   if (digits.startsWith("00")) digits = digits.slice(2);
@@ -4111,23 +4152,8 @@ function showAbout() {
 }
 
 function showContactOptions() {
-  showInfo("Contact", "");
-  const content = byId("info-content");
-  const website = document.createElement("a");
-  website.href = websiteUrl();
-  website.className = "mini-button";
-  website.textContent = "Website link";
-  const service = document.createElement("button");
-  service.type = "button";
-  service.className = "mini-button";
-  service.textContent = "General service";
-  service.addEventListener("click", () => {
-    if (STORE.whatsapp) openWhatsApp(translateUi("Hello, I need general support."));
-    else showInfo("General service", "Store contact details will be available soon.");
-  });
-  content.append(website, document.createTextNode(" "), service);
+  showInfo("Contact", "Store contact details are available from the store owner.");
 }
-
 function setupWhatsApp() {
   byId("whatsapp-button").addEventListener("click", () => openWhatsApp());
   byId("detail-book").addEventListener("click", () => {
@@ -4290,44 +4316,6 @@ function setupBackgroundClock() {
   requestAnimationFrame(frame);
 }
 
-function setupProfile() {
-  const dialog = byId("profile-dialog");
-  const theme = readLocal("theme", "dark");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  app.motion = readLocal("motion", !reduced) !== false;
-  document.body.classList.toggle("light-theme", theme === "light");
-  document.body.classList.toggle("motion-off", !app.motion);
-  byId("theme-select").value = theme === "light" ? "light" : "dark";
-  byId("motion-select").checked = app.motion;
-  byId("profile-name").value = readLocal("name", "");
-  byId("store-whatsapp").value = STORE.whatsapp || "";
-  byId("store-whatsapp-group").value = STORE.whatsappGroup || "";
-  byId("store-whatsapp-group").addEventListener("input", (event) => event.target.setCustomValidity(""));
-  byId("store-phone").value = STORE.phone || "";
-  byId("store-email").value = STORE.email || "";
-  byId("store-website").value = STORE.website || "";
-  byId("store-website").addEventListener("input", (event) => event.target.setCustomValidity(""));
-  byId("profile-button").addEventListener("click", () => dialog.showModal());
-  byId("profile-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!saveStoreSettings()) return;
-    writeLocal("name", byId("profile-name").value.trim());
-    const choice = byId("theme-select").value;
-    writeLocal("theme", choice);
-    document.body.classList.toggle("light-theme", choice === "light");
-    app.motion = byId("motion-select").checked;
-    writeLocal("motion", app.motion);
-    document.body.classList.toggle("motion-off", !app.motion);
-    if (app.heroViewer) app.heroViewer.playing = app.motion;
-    updatePhotoClock();
-    dialog.close();
-  });
-  byId("store-whatsapp").addEventListener("input", (event) => {
-    event.target.setCustomValidity("");
-  });
-  byId("publish-settings").addEventListener("click", publishSettings);
-}
-
 function setupNavigation() {
   for (const button of document.querySelectorAll("[data-close]")) {
     button.addEventListener("click", () => byId(button.dataset.close).close());
@@ -4389,7 +4377,7 @@ function setupNavigation() {
 async function startLuxuryGallery() {
   startI18n();
   setupCommerce();
-  setupProfile();
+
   setupMenus();
   setupNavigation();
   setupDetail();
@@ -4400,8 +4388,7 @@ async function startLuxuryGallery() {
   renderProducts();
   updatePhotoClock();
   setInterval(updatePhotoClock, 250);
-  await readLocalModels();
-  setupCatalogManager();
+
   selectSlide(0);
   app.ready = true;
   renderProducts();
@@ -4723,7 +4710,7 @@ function setupCommerce() {
     writeLocal("display-currency", selectedCurrency);
     renderProducts();
   });
-  byId("manage-commerce").addEventListener("click", openCommerceSettings);
+
   for (const id of ["booking-phone", "booking-alt-phone", "checkout-phone", "checkout-alt-phone"]) {
     byId(id).addEventListener("input", (event) => event.target.setCustomValidity(""));
   }
@@ -4750,22 +4737,7 @@ function setupCommerce() {
     sendOrder(customer);
   });
 
-  byId("add-shipping").addEventListener("click", () => addCommerceRow("shipping"));
-  byId("base-currency").addEventListener("change", () => {
-    byId("commerce-status").textContent = translateUi("Prices are converted using reference exchange rates.");
-  });
-  byId("commerce-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    saveCommerceSettings();
-  });
-  byId("publish-commerce").addEventListener("click", async () => {
-    if (!saveCommerceSettings()) return;
-    try {
-      await downloadCatalogPage();
-    } catch (error) {
-      byId("commerce-status").textContent = error.message || "Download failed.";
-    }
-  });
+
 }
 
 
@@ -5043,46 +5015,6 @@ async function downloadCatalogPage() {
   link.download = "index.html";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
-}
-
-function setupCatalogManager() {
-  const category = byId("catalog-category");
-  for (const item of CATEGORIES) {
-    const option = document.createElement("option");
-    option.value = item.key;
-    option.textContent = catalogCategoryName(item.key);
-    category.appendChild(option);
-  }
-  byId("manage-watches").addEventListener("click", openCatalogManager);
-  byId("new-watch").addEventListener("click", () => editCatalogWatch());
-  byId("catalog-form").addEventListener("submit", saveCatalogWatch);
-  byId("delete-watch").addEventListener("click", removeCatalogWatch);
-  byId("catalog-old-price").addEventListener("input", (event) => event.target.setCustomValidity(""));
-  byId("catalog-price").addEventListener("input", () => byId("catalog-old-price").setCustomValidity(""));
-  byId("catalog-model").addEventListener("change", (event) => event.target.setCustomValidity(""));
-  byId("catalog-file").addEventListener("change", () => byId("catalog-model").setCustomValidity(""));
-  byId("publish-catalog").addEventListener("click", async () => {
-    const button = byId("publish-catalog");
-    button.disabled = true;
-    try {
-      await downloadCatalogPage();
-      byId("catalog-status").textContent = "Updated page downloaded. Replace the published index.html.";
-    } catch (error) {
-      byId("catalog-status").textContent = error.message || "Download failed.";
-    } finally {
-      button.disabled = false;
-    }
-  });
-  byId("discard-catalog").addEventListener("click", () => {
-    if (!confirm(translateUi("Discard local catalog changes and return to the published catalog?"))) return;
-    try {
-      localStorage.removeItem("lucora-client-preview-catalog");
-      localStorage.removeItem("lucora-client-preview-model-names");
-    } catch {
-      return;
-    }
-    location.reload();
-  });
 }
 
 startLuxuryGallery().catch((error) => console.error(error));

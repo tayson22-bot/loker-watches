@@ -26,7 +26,7 @@ jobs:
           cp assets/crown.svg assets/lucora-hero-reference.jpg assets/live-engine.js assets/three-LICENSE.txt assets/translations.js assets/currency-rates.js assets/international.js publish/assets/
           mkdir -p publish/assets/models
           cp assets/models/*.glb publish/assets/models/
-          cp -R assets/thumbnails assets/tiles publish/assets/
+          cp -R assets/thumbnails assets/tiles assets/hires publish/assets/
 
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
