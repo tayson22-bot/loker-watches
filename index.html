@@ -8,7 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   
-  <link rel="icon" type="image/svg+xml" href="./assets/crown.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icons/watch-192.png">
+  <link rel="apple-touch-icon" href="./assets/app-icons/watch-512.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   
   <title>Lucora Watches</title>
   <style>
@@ -5052,4 +5054,9 @@ async function downloadCatalogPage() {
 
 startLuxuryGallery().catch((error) => console.error(error));
 
-</script></body></html>
+</script><script>
+if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'appassets.androidplatform.net') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));
+}
+</script>
+</body></html>
